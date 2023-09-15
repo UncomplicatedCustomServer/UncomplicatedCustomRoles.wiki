@@ -1,0 +1,24 @@
+# UncomplicatedCustomRoles - Spawn Settings
+With UCR you can define lots of spawn settings and conditions, let's see!
+
+## SpawnCondition
+The `SpawnCondition` defines the spawn event where this role can be spawned.<br>
+There are actually three events:
+- `RoundStart`
+- `NtfSpawn`
+- `ChaosSpawn`
+For example if the `SpawnCondition` is `NtfSpawn` so this role will be automatically spawned (if `IgnoreSpawnSystem` is `false`) only when the Ntf respawns.
+
+## SpawnType
+This defines the spawning method.<br>
+There are actually three values:
+- `CompleteRandomSpawn`
+- `ZoneSpawn`
+- `RoomsSpawn`
+### CompleteRandomSpawn
+This flag means that this role will be spawned in a random room of the facility.
+### ZoneSpawn
+This flag means that you can define one or more zone(s) where the player will spawn.<br>
+The room choice is randomic.
+### RoomsSPawn
+You'll need to define the SpawnRooms as an array of room type IDs (for exampe `LczToilets`) and the spawn manager will pick a random item from the list and spawnt the player at that room.
