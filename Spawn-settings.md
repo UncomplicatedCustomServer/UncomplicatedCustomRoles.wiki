@@ -9,7 +9,7 @@ There are actually three events:
 - `ChaosSpawn`
 For example if the `SpawnCondition` is `NtfSpawn` so this role will be automatically spawned (if `IgnoreSpawnSystem` is `false`) only when the Ntf respawns.
 
-## SpawnType
+## SpawnLocationType
 This defines the spawning method.<br>
 There are actually three values:
 - `CompleteRandomSpawn`
