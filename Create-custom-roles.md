@@ -6,21 +6,34 @@ Here an example of the configuration:
 ```yml
 custom_roles:
   - id: 1
-    name: Janitor
+    name: 'Janitor'
+    badge: "Janitor"
     spawn_condition: RoundStart
-    spawn_chance: 20
+    max_players: 5
+    spawn_chance: 50
     role: ClassD
     can_replace_roles:
-      - ClassD
-    spawn_broadcast: "You are a <color=orange><b>Janitor</b></color>!\nClean the Light Containment Zone!"
+    - ClassD
+    healt: 100
+    max_healt: 100
+    ahp: 0
+    spawn_broadcast: |-
+      You are a <color=orange><b>Janitor</b></color>!
+      Clean the Light Containment Zone!
     spawn_broadcast_duration: 5
     inventory:
-      - Flashlight
-      - KeycardJanitor
+    - Flashlight
+    - KeycardJanitor
     custom_items_inventory: []
+    ammo:
+      Nato9: 5
     spawn: RoomsSpawn
     spawn_zones: []
     spawn_rooms:
-      - LczToilets
+    - LczToilets
+    spawn_position:
+      x: 0
+      y: 0
+      z: 0
     ignore_spawn_system: false
 ```
