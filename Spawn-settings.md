@@ -7,6 +7,7 @@ There are actually three events:
 - `RoundStart`
 - `NtfSpawn`
 - `ChaosSpawn`
+
 For example if the `SpawnCondition` is `NtfSpawn` so this role will be automatically spawned (if `IgnoreSpawnSystem` is `false`) only when the Ntf respawns.
 
 ## SpawnLocationType
@@ -17,6 +18,7 @@ There are actually three values:
 - `RoomsSpawn`
 - `PositionSpawn`
 - `KeepRoleSpawn`
+
 ### CompleteRandomSpawn
 This flag means that this role will be spawned in a random room of the facility.
 ### ZoneSpawn
