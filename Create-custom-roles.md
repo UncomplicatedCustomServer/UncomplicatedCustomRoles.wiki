@@ -60,6 +60,10 @@ The healt of the player
 The max healt, equals to `healt` by default
 ## `float hp`
 The artificial hp (AHP) that will be given to the player when spawned
+## `float hume_shield`
+Set the max hume shield that the custom role can have
+## `Vector3 scale`
+Set the player scale. y is the height.
 ## `string spawn_broadcast`
 This broadcast will be showed to the player when spawn as this custom role
 ## `ushort spawn_broadcast_duration`
@@ -77,7 +81,9 @@ Define a list of zones that will be the spawnpoint for the role if `spawn` is `Z
 ## `List<[enum]RoomTypeId> spawn_rooms`
 Define a list of rooms that will be the spawnpoint for the role if `spawn` is `RoomsSpawn`. The choice is randomic.
 ## `Vector3 spawn_position`
-Define the spawn position by x, y and z if `spawn` is `PositionSpawn`
+Define the spawn position by x, y and z if `spawn` is `PositionSpawn`.
+## `Vector3 spawn_offset`
+Change the spawn coordinates by adding or removing.<br>Available only for these [SpawnSettings](Spawn-settings): `RoomsSpawn`.
 ## `bool ignore_spawn_system`
 If `true` the internal spawn system of UCR won't consider this role.<br>
 So, it won't be spawned by UCR!
