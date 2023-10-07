@@ -7,16 +7,27 @@ Here an example of the configuration:
 custom_roles:
   - id: 1
     name: 'Janitor'
-    badge: "Janitor"
+    custom_info: 'Clean the Light Containment Zone.'
     spawn_condition: RoundStart
     max_players: 5
-    spawn_chance: 50
+    min_players: 1
+    spawn_chance: 100
     role: ClassD
+    role_appearance: ClassD
     can_replace_roles:
     - ClassD
-    healt: 100
-    max_healt: 100
+    health: 100
+    max_health: 100
     ahp: 0
+    hume_shield: 0
+    effects:
+    - effect_type: Scp207
+      duration: 10
+      intensity: 255
+    scale:
+      x: 0
+      y: 0
+      z: 0
     spawn_broadcast: |-
       You are a <color=orange><b>Janitor</b></color>!
       Clean the Light Containment Zone!
@@ -32,6 +43,10 @@ custom_roles:
     spawn_rooms:
     - LczToilets
     spawn_position:
+      x: 0
+      y: 0
+      z: 0
+    spawn_offset:
       x: 0
       y: 0
       z: 0
