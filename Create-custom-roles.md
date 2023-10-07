@@ -81,7 +81,7 @@ Set the max hume shield that the custom role can have
 Add effects to a role:
  - `effect_type`: the effect type;
  - `duration`: the effect duration;
- - `intensity`: the effect intensity;
+ - `intensity`: the effect intensity.
 ## `Vector3 scale`
 Set the player scale. y is the height.
 ## `string spawn_broadcast`
