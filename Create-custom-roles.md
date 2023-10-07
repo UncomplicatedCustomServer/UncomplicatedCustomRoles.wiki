@@ -77,7 +77,7 @@ The max healt, equals to `healt` by default
 The artificial hp (AHP) that will be given to the player when spawned
 ## `float hume_shield`
 Set the max hume shield that the custom role can have
-## `effects`
+## `List<UCREffect> effects`
 Add effects to a role:
  - `effect_type`: the effect type;
  - `duration`: the effect duration;
