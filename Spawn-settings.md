@@ -5,10 +5,9 @@ With UCR you can define lots of spawn settings and conditions, let's see!
 The `SpawnCondition` defines the spawn event where this role can be spawned.<br>
 There are actually three events:
 - `RoundStart`
-- `NtfSpawn`
-- `ChaosSpawn`
+- `RespawnWave`
 
-For example if the `SpawnCondition` is `NtfSpawn` so this role will be automatically spawned (if `IgnoreSpawnSystem` is `false`) only when the Ntf respawns.
+For example if the `SpawnCondition` is `RespawnWave` and the role type is an NTF the custom role will be automatically spawned (if `IgnoreSpawnSystem` is `false`) only when a NTF squad respawns.
 
 ## SpawnLocationType
 This defines the spawning method.<br>
