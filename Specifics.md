@@ -48,3 +48,34 @@ You'll need to define the SpawnRooms as an array of room type IDs (for exampe `L
 This flag means that you can define the spawn position using coordinates (x, y, z).
 ### KeepRoleSpawn
 With this flag the CustomRole will spawn in its RoleType's position.
+
+
+## EXILED Enums
+Many enums are not defined by us but by EXILED, so please take a look at these:
+- [ZoneType](discord:https://discord.com/channels/656673194693885975/1081925485518409738)
+- [RoomType](discord:https://discord.com/channels/656673194693885975/1081925714569338941)
+- [ItemType](discord:https://discord.com/channels/656673194693885975/1146583792652398685/1146583792652398685)
+- [AmmoType](discord:https://discord.com/channels/656673194693885975/1146583792652398685/1146585039027581041)
+- [EffectType](https://discord.com/channels/656673194693885975/1172647045237067788)
+- [RoleType](https://discord.com/channels/656673194693885975/1168331896187519086/1168331896187519086)
+
+
+## The UCR Effect object
+UncomplicatedCustomRoles, to make its job easier uses a custom object for defining the effects that are given to a role.
+Illustrated below:
+### C#
+Yeah, you can understand nothing here :D
+```csharp
+        public abstract EffectType EffectType { get; set; }
+        public abstract float Duration { get; set; }
+        public abstract byte Intensity { get; set; }
+```
+### YAML
+Here you should understand :/
+```yaml
+  duration: 5,
+  effect_type: Bleeding,
+  intensity: 1
+```
+The `effect` property of UCR is an array so you can add how much effect as you want
+
