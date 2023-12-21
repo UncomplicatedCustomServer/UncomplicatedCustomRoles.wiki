@@ -31,7 +31,6 @@ We put the `YAML` one underneath :D
         public abstract float MaxHealth { get; set; }
         public abstract float Ahp { get; set; }
         public abstract float HumeShield { get; set; }
-        public abstract float MovementBoost { get; set; }
         public abstract List<UCREffect>? Effects { get; set; }
         public abstract bool CanEscape { get; set; }
         public abstract Vector3 Scale { get; set; }
@@ -69,7 +68,6 @@ Ok you should understand this
     max_health: 150
     ahp: 20
     hume_shield: 0
-    movement_boost: 0
     effects: []
     can_escape: true
     scale:
@@ -115,53 +113,56 @@ The name of the custom role, it will appear under the player name
 Custom info, will be shown under the role name
 ### `string? display_nickname`
 If not `null` this nickname will be shown, some extra features are avaiable and [listed here](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#placeholders-for-the-display-nickname) (like placeholders!)
-## `int max_players`
+### `int max_players`
 The max number of players that can be spawned with this role
-## `int spawn_chance`
+### `int spawn_chance`
 Defines the spawn chance for this role in percentage, 0 is never and 100 is always
-## `[enum]RoleTypeId role`
+### `[enum]RoleTypeId role`
 Defines the role that this custom role will be spawned as
-## `[enum]RoleTypeId role_appearance`
+### `[enum]RoleTypeId role_appearance`
 You will be visible as this role to others but for the game you will be the first role defined.<br>Set equal to the `role` to disable
-## `List<[enum]RoleTypeId> can_replace_roles`
+### `List<[enum]RoleTypeId> can_replace_roles`
 Defines the roles that can be replaced by this custom role.<br>
 For example if the list contains only `NtfPrivate` a `NtfCaptain` won't never be this role
-## `float healt`
+### `float healt`
 The healt of the player
-## `float max_healt`
+### `float max_healt`
 The max healt, equals to `healt` by default
-## `float ahp`
+### `float ahp`
 The artificial hp (AHP) that will be given to the player when spawned
-## `float hume_shield`
+### `float hume_shield`
 Set the max hume shield that the custom role can have
-## `List<UCREffect> effects`
+### `List<UCREffect> effects`
 Add effects to a role, read more [here](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#the-ucr-effect-object)
-## `Vector3 scale`
+### `bool can_escape`
+Choose if the role can escape or not.
+### `Vector3 scale`
 Set the player scale. y is the height - [[Note]](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#vector3-notation-for-external-custom-roles)
-## `string spawn_broadcast`
+### `string spawn_broadcast`
 This broadcast will be showed to the player when spawn as this custom role
-## `ushort spawn_broadcast_duration`
+### `ushort spawn_broadcast_duration`
 Defines for how long the broadcast will be shown
-## `string spawn_hint`
+### `string spawn_hint`
 This hint will be showed to the player when spawn as this custom role
-## `float spawn_hint_duration`
+### `float spawn_hint_duration`
 Defines for how long the hint will be shown
-## `List<[enum]ItemTypeId> inventory`
+### `List<[enum]ItemTypeId> inventory`
 A list of all of the items that will be given to the player when spawn as this custom class
-## `List<int> custom_items_inventory`
+### `List<int> custom_items_inventory`
 A list of all CustomItems IDs that will be given to the player when spawn as this custom class
-## `Dictionary<[enum]AmmoType, int> ammo`
+### `Dictionary<[enum]AmmoType, int> ammo`
 A list of all ammos that will be given to the player when spawn as this custom class
-## `[enum]SpawnLocationType spawn`
+### `[enum]SpawnLocationType spawn`
 Define the spawn location type, read more [here](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#defining-the-spawn-location-with-spawnlocationtype)
-## `List<[enum]ZoneType> spawn_zones`
+### `List<[enum]ZoneType> spawn_zones`
 Define a list of zones that will be the spawnpoint for the role if `spawn` is `ZoneSpawn`. The choice is randomic.
-## `List<[enum]RoomTypeId> spawn_rooms`
+### `List<[enum]RoomTypeId> spawn_rooms`
 Define a list of rooms that will be the spawnpoint for the role if `spawn` is `RoomsSpawn`. The choice is randomic.
-## `Vector3 spawn_position`
-Define the spawn position by x, y and z if `spawn` is `PositionSpawn`.
-## `Vector3 spawn_offset`
-Change the spawn coordinates by adding or removing.<br>Available only for these [SpawnSettings](Spawn-settings): `RoomsSpawn`.
-## `bool ignore_spawn_system`
-If `true` the internal spawn system of UCR won't consider this role.<br>
-So, it won't be spawned by UCR!
+### `Vector3 spawn_position`
+Define the spawn position by x, y and z if `spawn` is `PositionSpawn`. - [[Note]](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#vector3-notation-for-external-custom-roles)
+### `Vector3 spawn_offset`
+Change the spawn coordinates by adding or removing.<br>Available only for these [SpawnSettings](Spawn-settings): `RoomsSpawn`. [[Note]](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#vector3-notation-for-external-custom-roles)
+### `string required_permission`
+If not `null` or empty impose that only players with that permission can spawn as this role.
+### `bool ignore_spawn_system`
+If `true` the internal spawn system of UCR won't consider this role.
