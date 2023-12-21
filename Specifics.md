@@ -13,3 +13,17 @@ display_nickname: 'Dr. %name%'
 ```
 Result: **Dr. FoxWorn3365**
 
+
+## Vector3 notation for External Custom Roles
+Any role that is created and saved in an external file other than the general configuration is automatically recognized by the plugin as an `ExternalCustomRole` and is loaded in a specific way.<br>
+This is because the vectors here are not `object Vector3` but are simple strings with the following notation:
+```
+"x, y, z"
+```
+so
+```csharp
+string Coords = "1, 1.5, 5";
+// IS EQUAL TO
+Vector3 Coords = new(1, 1.5, 5);
+```
+
