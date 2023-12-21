@@ -27,3 +27,24 @@ string Coords = "1, 1.5, 5";
 Vector3 Coords = new(1, 1.5, 5);
 ```
 
+
+## Defining the spawn location with SpawnLocationType
+The plugin, having a full customization perspective provides a wide choice for spawn location.
+
+- `CompleteRandomSpawn`
+- `ZoneSpawn`
+- `RoomsSpawn`
+- `PositionSpawn`
+- `KeepRoleSpawn`
+
+### CompleteRandomSpawn
+This flag means that this role will be spawned in a random room of the facility.
+### ZoneSpawn
+This flag means that you can define one or more zone(s) where the player will spawn.<br>
+The room choice is randomic.
+### RoomsSpawn
+You'll need to define the SpawnRooms as an array of room type IDs (for exampe `LczToilets`) and the spawn manager will pick a random item from the list and spawnt the player at that room.
+### PositionSpawn
+This flag means that you can define the spawn position using coordinates (x, y, z).
+### KeepRoleSpawn
+With this flag the CustomRole will spawn in its RoleType's position.
