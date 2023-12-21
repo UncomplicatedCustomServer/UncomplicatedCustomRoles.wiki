@@ -161,7 +161,7 @@ Define a list of rooms that will be the spawnpoint for the role if `spawn` is `R
 ### `Vector3 spawn_position`
 Define the spawn position by x, y and z if `spawn` is `PositionSpawn`. - [[Note]](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#vector3-notation-for-external-custom-roles)
 ### `Vector3 spawn_offset`
-Change the spawn coordinates by adding or removing.<br>Available only for these [SpawnSettings](Spawn-settings): `RoomsSpawn`. [[Note]](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#vector3-notation-for-external-custom-roles)
+Change the spawn coordinates by adding or removing.<br>Available only for these [SpawnSettings](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#defining-the-spawn-location-with-spawnlocationtype): `RoomsSpawn`. [[Note]](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#vector3-notation-for-external-custom-roles)
 ### `string required_permission`
 If not `null` or empty impose that only players with that permission can spawn as this role.
 ### `bool ignore_spawn_system`
