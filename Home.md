@@ -166,3 +166,26 @@ Change the spawn coordinates by adding or removing.<br>Available only for these 
 If not `null` or empty impose that only players with that permission can spawn as this role.
 ### `bool ignore_spawn_system`
 If `true` the internal spawn system of UCR won't consider this role.
+
+
+## Create custom roles outside the `<port>-config.yml`
+The latest version of **UncomplicatedCustomRoles** brought an innovative feature that will make you stop cursing when you make a YAML error and EXILED would reset your configuration.
+Now in fact you can create configurations of independent custom roles in as many files as you want, as long as they are in the `UncomplicatedCustomRoles` folder will be loaded.
+The files will have to have this format:
+```yaml
+custom_roles:
+  - id: 1
+    name: Zio pera
+    ....
+  - id: 2
+    name: Thunder
+    ....
+```
+
+
+## Any problem or question?
+Then we can help you!
+### You've found a bug or you want to suggest a new feature?
+So open a new [issue here!](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/issues)
+### You want to ask us a question?
+`@foxworn` / `@dr.agenda` on discord!
