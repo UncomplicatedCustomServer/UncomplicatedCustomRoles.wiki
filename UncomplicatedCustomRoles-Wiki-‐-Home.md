@@ -103,7 +103,7 @@ Ok you should understand this
     required_permission: ''
     ignore_spawn_system: false
 ```
-> **Warning**
+> [!TIP]
 > If you read `[enum]` and is not in this docs you probably should go see [here](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#exiled-enums)!
 
 Let's analyze together every single option here:
