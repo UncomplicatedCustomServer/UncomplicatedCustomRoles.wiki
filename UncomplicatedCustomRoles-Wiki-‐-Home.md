@@ -103,6 +103,9 @@ Ok you should understand this
     required_permission: ''
     ignore_spawn_system: false
 ```
+> **Warning**
+> If you read `[enum]` and is not in this docs you probably should go see [here](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#exiled-enums)!
+
 Let's analyze together every single option here:
 ### `int id`
 The Id to indentify the role, the plugin will refer to the custom role with this Id so it must be unique.
@@ -151,7 +154,7 @@ A list of all CustomItems IDs that will be given to the player when spawn as thi
 A list of all ammos that will be given to the player when spawn as this custom class
 ## `[enum]SpawnLocationType spawn`
 Define the spawn location type, read more [here](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#defining-the-spawn-location-with-spawnlocationtype)
-## `List<[[enum]](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#exiled-enums)ZoneType> spawn_zones`
+## `List<[enum]ZoneType> spawn_zones`
 Define a list of zones that will be the spawnpoint for the role if `spawn` is `ZoneSpawn`. The choice is randomic.
 ## `List<[enum]RoomTypeId> spawn_rooms`
 Define a list of rooms that will be the spawnpoint for the role if `spawn` is `RoomsSpawn`. The choice is randomic.
