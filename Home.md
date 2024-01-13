@@ -115,6 +115,8 @@ Custom info, will be shown under the role name
 If not `null` this nickname will be shown, some extra features are avaiable and [listed here](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#placeholders-for-the-display-nickname) (like placeholders!)
 ### `int max_players`
 The max number of players that can be spawned with this role
+### `int min_players`
+The minimum number of players **in the server** to allow the spawn of this role
 ### `int spawn_chance`
 Defines the spawn chance for this role in percentage, 0 is never and 100 is always
 ### `[enum]RoleTypeId role`
