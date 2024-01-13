@@ -79,3 +79,8 @@ Here you should understand :/
 ```
 The `effect` property of UCR is an array so you can add how much effect as you want
 
+## The big YAML dilemma
+You probably happened to have an incredible 2000-line error due to the YAML parser finding something it doesn't like and then breaking down.<br>
+To locate the error so you scramble online to put the YAML into a validator and what does it say? **YAML is Valid**<br>
+Wtf?<br><br>
+I'll explain, the validator doesn't check the types of each variable, EXILED does and it gets upset if you get something wrong so you might have put a `float` instead of an `int`, who knows.
