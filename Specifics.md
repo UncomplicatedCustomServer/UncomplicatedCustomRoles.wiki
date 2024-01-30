@@ -84,3 +84,15 @@ You probably happened to have an incredible 2000-line error due to the YAML pars
 To locate the error so you scramble online to put the YAML into a validator and what does it say? **YAML is Valid**<br>
 Wtf?<br><br>
 I'll explain, the validator doesn't check the types of each variable, EXILED does and it gets upset if you get something wrong so you might have put a `float` instead of an `int`, who knows.
+
+## UCS Domination System
+The plugin includes an automatic feature for statistical purposes that sends a request (ping) to our servers to register it as a UCS family plugin owner.\
+The following data is transmitted in the request:
+- Your server IPv4 and port (the IPv4 by the request itself, the port by a GET param)
+- The UCR version that you're using
+- The number of cores that your server have
+
+The data are saved according to the planned European regulations (GDPR) and it is possible at any time to access them, request rectification, deletion or portability by writing to me on Discord!
+
+> [!TIP]  
+> To disable this function, create a file named `.nohttp` in the `UncomplicatedCustomRoles` folder!
