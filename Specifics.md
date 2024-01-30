@@ -69,6 +69,7 @@ Yeah, you can understand nothing here :D
         public abstract EffectType EffectType { get; set; }
         public abstract float Duration { get; set; }
         public abstract byte Intensity { get; set; }
+        public abstract bool Removable { get; set; }
 ```
 ### YAML
 Here you should understand :/
@@ -76,8 +77,13 @@ Here you should understand :/
   duration: 5,
   effect_type: Bleeding,
   intensity: 1
+  removable: true
 ```
-The `effect` property of UCR is an array so you can add how much effect as you want
+The `effect` property of UCR is an array so you can add how much effect as you want.
+\
+\
+As **v1.6.7** to have infinite effect(s) you must put the `duration` to a value less than `0` (for example `-1`).\
+The `removable` param, which is effective only for infinite effects, let you choose if `SCP-500` can clear or not the effect
 
 ## The big YAML dilemma
 You probably happened to have an incredible 2000-line error due to the YAML parser finding something it doesn't like and then breaking down.<br>
