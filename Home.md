@@ -4,7 +4,7 @@ Here you'll find tutorials to configure our plugin for a perfect experience!
 # How to install UCR
 UncomplicatedCustomRole is really easy to install: download the `.dll` file from the [latest realese](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/releases/latest) and put it inside the **`EXILED/Plugins`** folder.<br>
 You should use the latest version of EXILED.<br><br>
-At this time (`21/12/2023`) this plugin is supporting EXILED >= `v8.4.3`
+At this time (`25/02/2024`) this plugin is supporting EXILED >= `v8.8.0`
 
 # How to configure UCR
 You can create and configure as many roles as you like with UCR in various manienre, here explained:
