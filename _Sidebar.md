@@ -1,2 +1,25 @@
+## UCR Wiki
+- [Homepage](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki)
+  * [How to install UCR](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki#how-to-install-ucr)
+  * [How to configure UCR](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki#how-to-configure-ucr)
+  * [Configuration](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki#configuration)
+  * [Create custom roles outside the base EXILED config](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki#create-custom-roles-outside-the-port-configyml)
+- [Commands](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Commands)
+  * [Spawn a player with a UCR role](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Commands#spawn-a-player-with-a-custom-ucr-role)
+  * [Get all registered custom roles](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Commands#get-all-of-the-registered-custom-roles)
+  * [Check if one or more player have a custom role](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Commands#check-if-one-or-more-player-are-a-custom-role)
+- [Developers World](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Developers-World)
+  * [CustomRole object](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Developers-World#customrole-object)
+  * [API Methods](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Developers-World#api-methods)
+  * [How to register a custom role](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Developers-World#how-to-register-a-custom-role)
+- [Specifics](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics)
+  * [Placeholders for the `display_nickname`](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#placeholders-for-the-display-nickname)
+  * [Vector3 notation for External custom roles](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#vector3-notation-for-external-custom-roles)
+  * [Spawn location with `SpawnLocationType`](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#defining-the-spawn-location-with-spawnlocationtype)
+  * [EXILED Enums](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#exiled-enums)
+  * [UCR `Effect` object](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#the-ucr-effect-object)
+  * [The YAML dilemma](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#the-big-yaml-dilemma)
+  * [UCS Domination System](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#ucs-domination-system)
+
 ### Need more help?
-### [Join our Discord server](https://discord.gg/5StRGu8EJV)
+### >> [Join our Discord server](https://discord.gg/5StRGu8EJV) <<
