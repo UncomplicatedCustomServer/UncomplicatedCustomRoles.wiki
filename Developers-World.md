@@ -162,5 +162,5 @@ UncomplicatedCustomRoles.API.Features.Events.Listen(TriggeringTesla, (ICUstomRol
 ## How to register a custom role
 Simple, here is the guide in steps:
 1. Create a class for the custom role that implements the `ICustomRole` one
-2. Register the custom role class with the [`Register`](#void-registericustomrole-role method)
+2. Register the custom role class with the [`Register`](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Developers-World#void-registericustomrole-role)
 3. Summon the custom role with the [`Summon`](#void-summonplayer-player-int-id--void-summonplayer-player-icustomrole-role) method
