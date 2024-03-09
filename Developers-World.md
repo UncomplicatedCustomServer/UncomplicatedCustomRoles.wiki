@@ -56,11 +56,15 @@ The class addressed to developers is the `CustomRole`:
 > [!IMPORTANT]  
 > Remember that the CustomRole class or whatever you want to call it must necessarily implement the `ICustomRole` interface!
 
-## API Methods
-Our API offers various functions for role management.
+---
+
+## Main API Methods
+This class gives you lots of useful general functions to handle players and custom roles.
 ```
 UncomplicatedCustomRoles.API.Features.Manager
 ```
+### `Dictionary<int, ICustomRole> GetList()`
+Get a list of every `ICustomRole` registered at the moment.
 
 ### `bool HasCustomRole(Player Player)`
 Controls whether a player has a custom role.
@@ -68,24 +72,92 @@ Controls whether a player has a custom role.
 ### `bool IsRegistered(int Id)`
 Check whether a custom role has been successfully loaded.
 
-### `[]ICustomRole Get(int Id)` + `[]ICustomRole? Get(Player Player)`
+### `[]ICustomRole Get(int Id)` + `ICustomRole? Get(Player Player)`
 Retrieves the class of a custom role from its ID or via a player who has the role.
 
-### `void Summon(Player Player, int Id)` + `void Summon(Player Player, []ICustomRole Role)`
+### `void Summon(Player Player, int Id)` + `void Summon(Player Player, ICustomRole Role)`
 Spawn a player as a custom role, either through ID or class
 
-### `void Register([]ICustomRole Role)`
+### `void Register(ICustomRole Role)`
 Register a new custom role and load in in the plugin via it's class.
 
-### `int Count()` + `int Count(int Id)` + `int Count([]ICustomRole Role)`
+### `int Count()` + `int Count(int Id)` + `int Count(ICustomRole Role)`
 Get the number of players who have a custom role (in the first case) or the number of players who have a specific custom role, via it's ID or class.
 
-### `void Unregister(int Id)` + `void Unregister([]ICustomRole Role)`
+### `void Unregister(int Id)` + `void Unregister(ICustomRole Role)`
 Unregister a registered custom role via it's ID or class.
 
-> [!NOTE]  
-> Class interfaces (structures) are indicated with a `[]` at the beginning!
+### `Dictionary<int, int> GetAlive()`
+Get a list of every alive player with a custom role.\
+The first `int` is the player Id, the second is the `ICustomRole` Id.
 
+### `bool TryGet(Player Player, out ICustomRole? CustomRole)`
+Try to get the current CustomRole of a player.
+
+---
+
+## Infinite Effect API Methods
+This class gives you methods to handle the Infinite Effect feature of UncomplicatedCustomRoles.
+
+### `List<IUCREffect>? List(Player Player)` + `List<IUCREffect>? List(int PlayerId)`
+Get a list of every infinite `IUCREffect` of a player if it's a custom role.
+
+### `Add(IUCREffect Effect, Player Player)` + `Add(IUCREffect Effect, int PlayerId)`
+Add an infinite `IUCREffect` to a player if it's a custom role.
+
+### `Remove(IUCREffect Effect, Player Player)` + `Remove(IUCREffect Effect, int PlayerId)`
+Remove an infinite `IUCREffect` from a player if it's a custom role and if the effect is currently active.
+
+### `CoroutineHandle Coroutine()`
+Get the `CoroutineHandle` of the infinite effects coroutine.
+
+### `void Stop()`
+Stop the execution of the infinite effects coroutine.
+
+### `bool IsRunning()`
+Check if the infinite effects coroutine is currently running.
+
+### `void Start()`
+Begin the execution of the infinite effects coroutine if it's not running.
+
+---
+
+## Event API Methods
+This class provides you with a complete event handling system, to handle events from UCR roles.
+
+### `void Listener(UCREvents Event, Func<ICustomRoleEvent, ICustomRoleEvent> Handler, bool Prioritize = false)`
+**Alias:** `RegisterListener`, `AddListener`\
+Register a new event handler for every UCR role.
+
+### `void RemoveListener(UCREvents Event, Func<ICustomRoleEvent, ICustomRoleEvent> Handler)`
+**Alias:** `UnregisterListener`, `UnListen`\
+Unregister a new event handler for every UCR role.
+
+### `void ClearAllListeners()`
+Remove every event handler.
+
+### `void ClearAllListeners(UCREvents Event)`
+Remove every event handler for a specific UCR event.
+
+---
+
+## Handling a UCR event
+Handling UCR events can be very useful to create addons for UCR and customize your favourite custom roles.\
+
+### The UCR Event handling Function
+To handle a UCR event you must use a lambda `Func` that require a `ICustomRoleEvent` and must return the `ICustomRoleEvent`, edited.\
+This can be an example:
+```csharp
+UncomplicatedCustomRoles.API.Features.Events.Listen(TriggeringTesla, (ICUstomRoleEvent Event) 
+{
+  if (Event.Role.Id == 5) {
+    Event.IsAllowed = false;
+  }
+  return Event;
+});
+```
+
+---
 
 ## How to register a custom role
 Simple, here is the guide in steps:
