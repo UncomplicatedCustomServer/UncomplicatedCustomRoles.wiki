@@ -1,6 +1,9 @@
 Welcome to the **UncomplicatedCustomRoles** or **UCR** official wiki!<br>
 Here you'll find tutorials to configure our plugin for a perfect experience!
 
+> [!NOTE]
+> This documentation is for the `v1.7.5` of UncomplicatedCustomRoles
+
 # How to install UCR
 UncomplicatedCustomRole is really easy to install: download the `.dll` file from the [latest realese](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/releases/latest) and put it inside the **`EXILED/Plugins`** folder.<br>
 You should use the latest version of EXILED.<br><br>
@@ -33,6 +36,7 @@ We put the `YAML` one underneath :D
         public abstract float HumeShield { get; set; }
         public abstract List<UCREffect>? Effects { get; set; }
         public abstract bool CanEscape { get; set; }
+        public abstract RoleTypeId? RoleAfterEscape { get; set; }
         public abstract Vector3 Scale { get; set; }
         public abstract string SpawnBroadcast { get; set; }
         public abstract ushort SpawnBroadcastDuration { get; set; }
@@ -46,6 +50,7 @@ We put the `YAML` one underneath :D
         public abstract List<RoomType> SpawnRooms { get; set; }
         public abstract Vector3 SpawnPosition { get; set; }
         public abstract Vector3 SpawnOffset { get; set; }
+        public abstract float DamageMultiplier { get; set; }
         public abstract string? RequiredPermission { get; set; }
         public abstract bool IgnoreSpawnSystem { get; set; }
 ```
@@ -70,6 +75,7 @@ Ok you should understand this
     hume_shield: 0
     effects: []
     can_escape: true
+    role_after_escape: Spectator
     scale:
       x: 0
       y: 0
@@ -98,6 +104,7 @@ Ok you should understand this
       x: 0
       y: 0
       z: 0
+    damage_multiplier: 1
     required_permission: ''
     ignore_spawn_system: false
 ```
@@ -112,7 +119,7 @@ The name of the custom role, it will appear under the player name
 ### `string custom_info`
 Custom info, will be shown under the role name
 ### `string? display_nickname`
-If not `null` this nickname will be shown, some extra features are avaiable and [listed here](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#placeholders-for-the-display-nickname) (like placeholders!)
+If not `null` or empty this nickname will be shown, some extra features are avaiable and [listed here](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#placeholders-for-the-display-nickname) (like placeholders!)
 ### `int max_players`
 The max number of players that can be spawned with this role
 ### `int min_players`
@@ -138,6 +145,9 @@ Set the max hume shield that the custom role can have
 Add effects to a role, read more [here](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#the-ucr-effect-object)
 ### `bool can_escape`
 Choose if the role can escape or not.
+### `[enum]RoleTypeId role_after_escape`
+Choose the role that this player should get after escaped.\
+Set it to `null` if you want the game to choose.
 ### `Vector3 scale`
 Set the player scale. y is the height - [[Note]](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#vector3-notation-for-external-custom-roles)
 ### `string spawn_broadcast`
@@ -164,6 +174,10 @@ Define a list of rooms that will be the spawnpoint for the role if `spawn` is `R
 Define the spawn position by x, y and z if `spawn` is `PositionSpawn`. - [[Note]](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#vector3-notation-for-external-custom-roles)
 ### `Vector3 spawn_offset`
 Change the spawn coordinates by adding or removing.<br>Available only for these [SpawnSettings](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#defining-the-spawn-location-with-spawnlocationtype): `RoomsSpawn`. [[Note]](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#vector3-notation-for-external-custom-roles)
+### `float damage_multiplier`
+This value will be multiplied to the damage when this role hurts something.\
+If it's `1` then nothing will change.\
+If for example the `damage_miltiplier` is `2` and the damage is `20` the real damage will be `40`.
 ### `string required_permission`
 If not `null` or empty impose that only players with that permission can spawn as this role.
 ### `bool ignore_spawn_system`
@@ -183,10 +197,13 @@ custom_roles:
     name: Thunder
     ....
 ```
+Instead, if the role is put in a folder inside the `UncomplicatedCustomRoles` folder then will be loaded only when the current server port will be equal to the folder name.\
+So, if you put a `janitor.yaml` inside the `UncomplicatedCustomRoles/1234` folder the role will be loaded only when the port will be `1234`.
 
 
 ## Any problem or question?
-Then we can help you!
+Then we can help you!\
+[Join our Discord](https://discord.gg/5StRGu8EJV)
 ### You've found a bug or you want to suggest a new feature?
 So open a new [issue here!](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/issues)
 ### You want to ask us a question?
