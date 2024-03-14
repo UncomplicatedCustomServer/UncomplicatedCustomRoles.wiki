@@ -8,6 +8,7 @@
   * [Spawn a player with a UCR role](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Commands#spawn-a-player-with-a-custom-ucr-role)
   * [Get all registered custom roles](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Commands#get-all-of-the-registered-custom-roles)
   * [Check if one or more player have a custom role](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Commands#check-if-one-or-more-player-are-a-custom-role)
+  * [Get the "Server Owner" role on Discord](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Commands#get-the-server-owner-role-on-discord)
 - [Developers World](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Developers-World)
   * [CustomRole object](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Developers-World#customrole-object)
   * [Main API Methods](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Developers-World#main-api-methods)
