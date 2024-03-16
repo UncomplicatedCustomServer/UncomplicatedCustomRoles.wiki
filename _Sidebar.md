@@ -24,6 +24,7 @@
   * [UCR `Effect` object](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#the-ucr-effect-object)
   * [The YAML dilemma](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#the-big-yaml-dilemma)
   * [UCS Domination System](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#ucs-domination-system)
+  * [Internal Event System](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#ucs-internal-event-system)
 
 ### Need more help?
 ### >> [Join our Discord server](https://discord.gg/5StRGu8EJV) <<
