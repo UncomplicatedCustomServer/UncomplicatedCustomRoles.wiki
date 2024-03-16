@@ -19,6 +19,7 @@
 - [Specifics](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics)
   * [Placeholders for the `display_nickname`](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#placeholders-for-the-display-nickname)
   * [Vector3 notation for External custom roles](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#vector3-notation-for-external-custom-roles)
+  * [Display Nickname support multiple names](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#display-nickname-support-multiple-names)
   * [Spawn location with `SpawnLocationType`](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#defining-the-spawn-location-with-spawnlocationtype)
   * [EXILED Enums](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#exiled-enums)
   * [UCR `Effect` object](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#the-ucr-effect-object)
