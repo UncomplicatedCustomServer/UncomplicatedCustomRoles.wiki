@@ -27,6 +27,12 @@ string Coords = "1, 1.5, 5";
 Vector3 Coords = new(1, 1.5, 5);
 ```
 
+## Display Nickname support multiple names
+Now you can decide multiple names for the `display_nickname` by splitting each name with `, ` and the plugin will randomly choose one.\
+Here an example:
+```yaml
+display_nickname: 'Dr. Fox, Max the cat, UWU, no wayyy'
+```
 
 ## Defining the spawn location with SpawnLocationType
 The plugin, having a full customization perspective provides a wide choice for spawn location.
