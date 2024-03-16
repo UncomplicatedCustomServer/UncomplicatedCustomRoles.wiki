@@ -152,3 +152,18 @@ Here a list of every UCR existing event:
     StayingOnEnvironmentalHazard
     ExitingEnvironmentalHazard
 ```
+
+## Role After Escape
+From `v1.8.0` you'll be able to choose the role of the player after escaping.\
+To ensure maximum customization, we implemented a system for role decision after escaping with a special notation.\
+```yaml
+role_after_escape: 'XX:Id'
+```
+`XX` -> It is used to indicate whether you want to indicate a basic SCP:SL role or a custom role created with the plugin. `IR` stands for "Internal Role" so a basis SCP:SL role, `CR` stands for "Custom Role" so a role created with the plugin.
+`Id` -> The `int` Id (or `RoleTypeId`) of the role.
+
+```yaml
+role_after_escape: 'IR:0'         # Will spawn the internal role with the Id 0, so SCP-173.
+role_after_escape: 'IR:Scp173'    # Will spawn the internal role with the RoleTypeId Scp173, so SCP-173.
+role_after_escape: 'CR:1'         # Will spawn the custom role with the Id 1, so for example Janitor.
+```
