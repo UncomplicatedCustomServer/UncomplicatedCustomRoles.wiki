@@ -2,7 +2,7 @@ Welcome to the **UncomplicatedCustomRoles** or **UCR** official wiki!<br>
 Here you'll find tutorials to configure our plugin for a perfect experience!
 
 > [!NOTE]
-> This documentation is for the `v1.7.5` of UncomplicatedCustomRoles
+> This documentation is for the `v1.8.0` of UncomplicatedCustomRoles
 
 # How to install UCR
 UncomplicatedCustomRole is really easy to install: download the `.dll` file from the [latest realese](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/releases/latest) and put it inside the **`EXILED/Plugins`** folder.<br>
@@ -145,9 +145,9 @@ Set the max hume shield that the custom role can have
 Add effects to a role, read more [here](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#the-ucr-effect-object)
 ### `bool can_escape`
 Choose if the role can escape or not.
-### `[enum]RoleTypeId role_after_escape`
+### `string? role_after_escape`
 Choose the role that this player should get after escaped.\
-Set it to `null` if you want the game to choose.
+Set it to `null` if you want the game to choose, otherwise see [this page](https://temp.com) for more examples.
 ### `Vector3 scale`
 Set the player scale. y is the height - [[Note]](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#vector3-notation-for-external-custom-roles)
 ### `string spawn_broadcast`
