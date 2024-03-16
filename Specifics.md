@@ -102,3 +102,53 @@ The data are saved according to the planned European regulations (GDPR) and it i
 
 > [!TIP]  
 > To disable this function, create a file named `.nohttp` in the `UncomplicatedCustomRoles` folder!
+
+## UCS Internal Event System
+UncomplicatedCustomRoles has an internal event management system to allow the integration of new features via add-ons.\
+Here a list of every UCR existing event:
+```
+    Spawned
+    Dying
+    UsingItem
+    CancellingUsingItem
+    SpawningRagdoll
+    ActivatingWarheadPanel
+    ActivatingWorkstation
+    DeactivatingWorkstation
+    Hurting
+    DroppingItem
+    PickingUpItem
+    Handcuffing
+    RemovingHandcuffs
+    Escaping
+    IntercomSpeaking
+    Shooting
+    EnteringPocketDimension
+    EscapingPocketDimension
+    EnteringKillerCollision
+    ReloadingWeapon
+    ChangingItem
+    InteractingDoor
+    InteractingElevator
+    InteractingLocker
+    TriggeringTesla
+    OpeningGenerator
+    ClosingGenerator
+    ActivatingGenerator
+    StoppingGenerator
+    UsingRadioBattery
+    UsingMicroHIDEnergy
+    DroppingAmmo
+    FlippingCoin
+    VoiceChatting
+    MakingNoise
+    Jumping
+    Transmitting
+    TogglingRadio
+    SearchingPickup
+    DamagingWindow
+    KillingPlayer
+    EnteringEnvironmentalHazard
+    StayingOnEnvironmentalHazard
+    ExitingEnvironmentalHazard
+```
