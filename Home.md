@@ -147,7 +147,7 @@ Add effects to a role, read more [here](https://github.com/FoxWorn3365/Uncomplic
 Choose if the role can escape or not.
 ### `string? role_after_escape`
 Choose the role that this player should get after escaped.\
-Set it to `null` if you want the game to choose, otherwise see [this page](https://temp.com) for more examples.
+Set it to `null` if you want the game to choose, otherwise see [this page](https://discord.com/channels/656673194693885975/1168331896187519086) for more examples.
 ### `Vector3 scale`
 Set the player scale. y is the height - [[Note]](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#vector3-notation-for-external-custom-roles)
 ### `string spawn_broadcast`
