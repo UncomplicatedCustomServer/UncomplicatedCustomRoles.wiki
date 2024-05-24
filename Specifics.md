@@ -1,39 +1,6 @@
 # UncomplicatedCustomRoles - Specifics
 This page contains all the noteworthy specifications
 
-## Placeholders for the Display Nickname
-Well yes, to make it cooler, we decided to integrate placeholders so that the user's nickname can be changed in a better way according to the role.<br>
-Remember, to prevent this from being applied put the field to `null`!
-- `%name%` -> The player real nickname
-- `%dnumber%` -> A random integer between 1000 and 9999 for D numbers
-- `%o5number%` -> A random integer between 1 and 10 for O5 numbers
-### Example:
-```yaml
-display_nickname: 'Dr. %name%'
-```
-Result: **Dr. FoxWorn3365**
-
-
-## Vector3 notation for External Custom Roles
-Any role that is created and saved in an external file other than the general configuration is automatically recognized by the plugin as an `ExternalCustomRole` and is loaded in a specific way.<br>
-This is because the vectors here are not `object Vector3` but are simple strings with the following notation:
-```
-"x, y, z"
-```
-so
-```csharp
-string Coords = "1, 1.5, 5";
-// IS EQUAL TO
-Vector3 Coords = new(1, 1.5, 5);
-```
-
-## Display Nickname support multiple names
-Now you can decide multiple names for the `display_nickname` by splitting each name with `, ` and the plugin will randomly choose one.\
-Here an example:
-```yaml
-display_nickname: 'Dr. Fox, Max the cat, UWU, no wayyy'
-```
-
 ## Defining the spawn location with SpawnLocationType
 The plugin, having a full customization perspective provides a wide choice for spawn location.
 
@@ -108,56 +75,6 @@ The data are saved according to the planned European regulations (GDPR) and it i
 
 > [!TIP]  
 > To disable this function, create a file named `.nohttp` in the `UncomplicatedCustomRoles` folder!
-
-## UCS Internal Event System
-UncomplicatedCustomRoles has an internal event management system to allow the integration of new features via add-ons.\
-Here a list of every UCR existing event:
-```
-    Spawned
-    Dying
-    UsingItem
-    CancellingUsingItem
-    SpawningRagdoll
-    ActivatingWarheadPanel
-    ActivatingWorkstation
-    DeactivatingWorkstation
-    Hurting
-    DroppingItem
-    PickingUpItem
-    Handcuffing
-    RemovingHandcuffs
-    Escaping
-    IntercomSpeaking
-    Shooting
-    EnteringPocketDimension
-    EscapingPocketDimension
-    EnteringKillerCollision
-    ReloadingWeapon
-    ChangingItem
-    InteractingDoor
-    InteractingElevator
-    InteractingLocker
-    TriggeringTesla
-    OpeningGenerator
-    ClosingGenerator
-    ActivatingGenerator
-    StoppingGenerator
-    UsingRadioBattery
-    UsingMicroHIDEnergy
-    DroppingAmmo
-    FlippingCoin
-    VoiceChatting
-    MakingNoise
-    Jumping
-    Transmitting
-    TogglingRadio
-    SearchingPickup
-    DamagingWindow
-    KillingPlayer
-    EnteringEnvironmentalHazard
-    StayingOnEnvironmentalHazard
-    ExitingEnvironmentalHazard
-```
 
 ## Role After Escape
 From `v1.8.0` you'll be able to choose the role of the player after escaping.\
