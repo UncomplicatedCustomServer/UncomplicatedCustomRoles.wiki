@@ -7,20 +7,24 @@ We provide you with some commands to help with the management.
 ## Spawn a player with a custom UCR role
 Syntax:
 ```
-ucrspawn (Player Username / ID) (Role ID)
+ucr spawn <Player Id> <Role Id> (additional argument)
 ```
 Example:
 ```
-ucrspawn 5 1
+ucr spawn 5 1
 ```
 Permission required:
 ```
 ucr.spawn
 ```
+
+> [!TIP]
+> The command uses a coroutine to spawn the player to avoid lag but if you want to spawn the player with a sync action you can use this syntax: `ucr spawn <Player Id> <Role Id> sync`
+
 ## Get all of the registered custom roles
 Syntax:
 ```
-ucrlist
+ucr list
 ```
 Permission required:
 ```
@@ -29,7 +33,7 @@ ucr.list
 ## Check if one or more player are a custom role
 Syntax:
 ```
-ucrrole (Player ID or null)
+ucr role <Player ID or empty>
 ```
 Permission required:
 ```
@@ -40,7 +44,7 @@ If you want to check a specific player put the `Player ID or Nickname` arg, but 
 ## Get the "Server Owner" role on Discord
 Syntax:
 ```
-ucrowner (Discord ID)
+ucr owner <Discord ID>
 ```
 Permission required:
 ```
