@@ -7,7 +7,7 @@ Here you'll find tutorials to configure our plugin for a perfect experience!
 # How to install UCR
 UncomplicatedCustomRole is really easy to install: download the `.dll` file from the [latest realese](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/releases/latest) and put it inside the **`EXILED/Plugins`** folder.<br>
 You should use the latest version of EXILED.<br><br>
-At this time (`25/02/2024`) this plugin is supporting EXILED >= `v8.8.0`
+At this time (`25/05/2024`) this plugin is supporting EXILED >= `v8.8.1`
 
 # How to configure UCR
 You can create and configure as many roles as you like with UCR in various manienre, here explained:
@@ -37,6 +37,7 @@ We put the `YAML` one underneath :D
         public abstract List<UCREffect>? Effects { get; set; }
         public abstract bool CanEscape { get; set; }
         public abstract RoleTypeId? RoleAfterEscape { get; set; }
+        public abstract bool InfiniteStamina { get; set; }
         public abstract Vector3 Scale { get; set; }
         public abstract string SpawnBroadcast { get; set; }
         public abstract ushort SpawnBroadcastDuration { get; set; }
@@ -76,6 +77,7 @@ Ok you should understand this
     effects: []
     can_escape: true
     role_after_escape: Spectator
+    infinite_stamina: false
     scale:
       x: 0
       y: 0
@@ -148,6 +150,8 @@ Choose if the role can escape or not.
 ### `string? role_after_escape`
 Choose the role that this player should get after escaped.\
 Set it to `null` if you want the game to choose, otherwise see [this page](https://discord.com/channels/656673194693885975/1168331896187519086) for more examples.
+### `bool infinite_stamina`
+Choose if the role will use or not the stamina.
 ### `Vector3 scale`
 Set the player scale. y is the height - [[Note]](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#vector3-notation-for-external-custom-roles)
 ### `string spawn_broadcast`
