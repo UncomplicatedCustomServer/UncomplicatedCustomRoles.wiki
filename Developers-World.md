@@ -1,5 +1,9 @@
 We also built **UncomplicatedCustomRoles** so that it would be easy and quick to use by other developers to more quickly implement a custom role system.
 
+> [!WARNING]  
+> This part of the wiki is <u>OUTDATED</u> and these informations are **WRONG** and **WON'T WORK** for UCR versions > `1.8.x`!\
+> To get support about UCR APIs please ask on our Discord server inside a ticket!
+
 ## CustomRole Object
 Each CustomRole is defined by an object (class) that forces the definition of various properties.<br>
 The class addressed to developers is the `CustomRole`:
