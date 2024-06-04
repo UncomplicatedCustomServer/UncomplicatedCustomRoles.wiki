@@ -43,7 +43,7 @@ You can create a class that implements this interface (like `MyIncredibleClass :
 ```
 
 ## The `CustomRole` API class
-The `UncomplicatedCustomRoles.API.Features.CustomRole` is the helper class that allow you to handle the `ICustomRoles` registered inside UCR.\
+The `UncomplicatedCustomRoles.API.Features.CustomRole` is the helper class that allow you to handle the `ICustomRoles` registered inside UCR.
 > [!NOTE]  
 > If you don't want to have your custom role to spawn with the built-in UCR spawn system then you don't have to register it!
 
