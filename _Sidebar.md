@@ -3,7 +3,7 @@
   * [How to install UCR](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki#how-to-install-ucr)
   * [How to configure UCR](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki#how-to-configure-ucr)
   * [Configuration](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki#configuration)
-  * [Create custom roles outside the base EXILED config](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki#create-custom-roles-outside-the-port-configyml)
+  * [Create custom roles](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki#create-custom-roles)
 - [Commands](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Commands)
   * [Spawn a player with a UCR role](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Commands#spawn-a-player-with-a-custom-ucr-role)
   * [Get all registered custom roles](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Commands#get-all-of-the-registered-custom-roles)
