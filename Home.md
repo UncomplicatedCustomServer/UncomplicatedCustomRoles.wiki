@@ -2,17 +2,15 @@ Welcome to the **UncomplicatedCustomRoles** or **UCR** official wiki!<br>
 Here you'll find tutorials to configure our plugin for a perfect experience!
 
 > [!NOTE]
-> This documentation is for the `v2.0.0` of UncomplicatedCustomRoles
+> This documentation is for the `v2.2.0` of UncomplicatedCustomRoles
 
 # How to install UCR
 UncomplicatedCustomRole is really easy to install: download the `.dll` file from the [latest realese](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/releases/latest) and put it inside the **`EXILED/Plugins`** folder.<br>
 You should use the latest version of EXILED.<br><br>
-At this time (`25/05/2024`) this plugin is supporting EXILED >= `v8.8.1`
+At this time (`08/08/2024`) this plugin is supporting EXILED >= `v8.9.4`
 
 # How to configure UCR
-You can create and configure as many roles as you like with UCR in various manienre, here explained:
-- You can create all the roles in the main configuration file, keep in mind that an error would lead to a complete reset of the plugin configuration
-- You can put the custom role in any file inside the `UncomplicatedCustomRoles` folder, it will be loaded anyway.
+You can put the custom role in any file inside the `UncomplicatedCustomRoles` folder, it will be loaded anyway.
 
 # Configuration 
 This is the actual code of the configuration of a custom role of **UCR**.
@@ -23,7 +21,8 @@ We put the `YAML` one underneath :D
         public abstract int Id { get; set; }
         public abstract string Name { get; set; }
         public abstract string CustomInfo { get; set; }
-        public abstract string DisplayNickname { get; set; }
+        public abstract string BadgeName { get; set; }
+        public abstract string BadgeColor { get; set; }
         public abstract int MaxPlayers { get; set; }
         public abstract int MinPlayers { get; set; }
         public abstract int SpawnChance { get; set; }
@@ -35,9 +34,9 @@ We put the `YAML` one underneath :D
         public abstract float Ahp { get; set; }
         public abstract float HumeShield { get; set; }
         public abstract List<UCREffect>? Effects { get; set; }
-        public abstract bool CanEscape { get; set; }
-        public abstract RoleTypeId? RoleAfterEscape { get; set; }
         public abstract bool InfiniteStamina { get; set; }
+        public abstract bool CanEscape { get; set; }
+        public abstract string? RoleAfterEscape { get; set; }
         public abstract Vector3 Scale { get; set; }
         public abstract string SpawnBroadcast { get; set; }
         public abstract ushort SpawnBroadcastDuration { get; set; }
@@ -58,57 +57,67 @@ We put the `YAML` one underneath :D
 ### YAML
 Ok you should understand this
 ```yaml
-  custom_roles:
-  - id: 1
-    name: 'Janitor'
-    custom_info: 'Clean the Light Containment Zone.'
-    display_nickname: 'D-%name%'
-    max_players: 5
-    min_players: 1
-    spawn_chance: 100
-    role: NtfSergeant
-    role_appearance: ChaosRifleman
-    can_replace_roles:
-    - ClassD
-    health: 150
-    max_health: 150
-    ahp: 20
-    hume_shield: 0
-    effects: []
-    can_escape: true
-    role_after_escape: Spectator
-    infinite_stamina: false
-    scale:
-      x: 0
-      y: 0
-      z: 0
-    spawn_broadcast: |-
-      You are a <color=orange><b>Janitor</b></color>!
-      Clean the Light Containment Zone!
-    spawn_broadcast_duration: 5
-    spawn_hint: 'This is an hint shown when you spawn as a Janitor!'
-    spawn_hint_duration: 3
-    inventory:
-    - Flashlight
-    - KeycardJanitor
-    custom_items_inventory: []
-    ammo:
-      Nato9: 5
-    spawn: KeepRoleSpawn
-    spawn_zones: []
-    spawn_rooms:
-    - LczToilets
-    spawn_position:
-      x: 0
-      y: 0
-      z: 0
-    spawn_offset:
-      x: 0
-      y: 0
-      z: 0
-    damage_multiplier: 1
-    required_permission: ''
-    ignore_spawn_system: false
+custom_roles:
+- id: 1
+  name: 'Janitor'
+  custom_info: 'Clean the Light Containment Zone.'
+  badge_name: ''
+  badge_color: ''
+  max_players: 5
+  min_players: 1
+  spawn_chance: 60
+  role: ClassD
+  role_appearance: ClassD
+  can_replace_roles:
+  - ClassD
+  health: 100
+  max_health: 100
+  ahp: 0
+  hume_shield: 0
+  effects:
+  -
+  # The effect EffectType found on the EXILED discord server
+    effect_type: MovementBoost
+    # The duration of the effect, -1 if you want to have an infinite effect
+    duration: -1
+    # The intensity of the effect from 1 to 255
+    intensity: 1
+    # Can the effect be removed with SCP-500?
+    removable: false
+  infinite_stamina: false
+  can_escape: true
+  role_after_escape: ""
+  scale:
+    x: 0
+    y: 0
+    z: 0
+  spawn_broadcast: |-
+    You are a <color=orange><b>Janitor</b></color>!
+    Clean the Light Containment Zone!
+  spawn_broadcast_duration: 5
+  spawn_hint: 'This is an hint shown when you spawn as a Janitor!'
+  spawn_hint_duration: 3
+  inventory:
+  - Flashlight
+  - KeycardJanitor
+  custom_items_inventory: []
+  ammo:
+    Nato9: 5
+  spawn: RoomsSpawn
+  spawn_zones: []
+  spawn_rooms:
+  - LczToilets
+  spawn_position:
+    x: 0
+    y: 0
+    z: 0
+  spawn_offset:
+    x: 0
+    y: 0
+    z: 0
+  damage_multiplier: 1
+  required_permission: ""
+  ignore_spawn_system: false
 ```
 > [!TIP]
 > If you read `[enum]` and is not in this docs you probably should go see [here](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#exiled-enums)!
@@ -120,8 +129,10 @@ The Id to indentify the role, the plugin will refer to the custom role with this
 The name of the custom role, it will appear under the player name
 ### `string custom_info`
 Custom info, will be shown under the role name
-### `string? display_nickname`
-If not `null` or empty this nickname will be shown, some extra features are avaiable and [listed here](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#placeholders-for-the-display-nickname) (like placeholders!)
+### `string badge_name`
+The name that will appear on the badge, leave it empty to disable the badge function
+### `string badge_color`
+The color of the badge, leave it empty to disable the badge function
 ### `int max_players`
 The max number of players that can be spawned with this role
 ### `int min_players`
@@ -188,9 +199,8 @@ If not `null` or empty impose that only players with that permission can spawn a
 If `true` the internal spawn system of UCR won't consider this role.
 
 
-## Create custom roles outside the `<port>-config.yml`
-The latest version of **UncomplicatedCustomRoles** brought an innovative feature that will make you stop cursing when you make a YAML error and EXILED would reset your configuration.
-Now in fact you can create configurations of independent custom roles in as many files as you want, as long as they are in the `UncomplicatedCustomRoles` folder will be loaded.
+## Create custom roles
+In fact you can create configurations of independent custom roles in as many files as you want, as long as they are in the `UncomplicatedCustomRoles` folder will be loaded.
 The files will have to have this format:
 ```yaml
 custom_roles:
