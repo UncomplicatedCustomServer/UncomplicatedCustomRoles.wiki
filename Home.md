@@ -160,6 +160,7 @@ Add effects to a role, read more [here](https://github.com/FoxWorn3365/Uncomplic
 Choose if the role can escape or not.
 ### `string? role_after_escape`
 Choose the role that this player should get after escaped.\
+⚠️ Please see this page of the wiki related to this topic: [UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#role-after-escape)
 Set it to `null` if you want the game to choose, otherwise see [this page](https://discord.com/channels/656673194693885975/1168331896187519086) for more examples.
 ### `bool infinite_stamina`
 Choose if the role will use or not the stamina.
