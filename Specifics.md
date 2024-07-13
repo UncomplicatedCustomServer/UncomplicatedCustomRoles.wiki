@@ -9,6 +9,7 @@ The plugin, having a full customization perspective provides a wide choice for s
 - `RoomsSpawn`
 - `PositionSpawn`
 - `KeepRoleSpawn`
+- `KeepCurrentPositionSpawn`
 
 ### CompleteRandomSpawn
 This flag means that this role will be spawned in a random room of the facility.
@@ -21,7 +22,8 @@ You'll need to define the SpawnRooms as an array of room type IDs (for exampe `L
 This flag means that you can define the spawn position using coordinates (x, y, z).
 ### KeepRoleSpawn
 With this flag the CustomRole will spawn in its RoleType's position.
-
+### KeepCurrentPositionSpawn
+You'll keep the current player position while becoming a custom role.
 
 ## EXILED Enums
 Many enums are not defined by us but by EXILED, so please take a look at these:
