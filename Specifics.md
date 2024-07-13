@@ -79,7 +79,7 @@ The data are saved according to the planned European regulations (GDPR) and it i
 > To disable this function, create a file named `.nohttp` in the `UncomplicatedCustomRoles` folder!
 
 ## Role After Escape
-From `v1.8.0` you'll be able to choose the role of the player after escaping.\
+From `v3.0.0` you'll be able to choose the role of the player after escaping in every scenario, even when it's cuffed.\
 To ensure maximum customization, we implemented a system for role decision after escaping with a special notation.\
 ```yaml
 role_after_escape: 'XX:Id'
@@ -92,3 +92,155 @@ role_after_escape: 'IR:0'         # Will spawn the internal role with the Id 0, 
 role_after_escape: 'IR:Scp173'    # Will spawn the internal role with the RoleTypeId Scp173, so SCP-173.
 role_after_escape: 'CR:1'         # Will spawn the custom role with the Id 1, so for example Janitor.
 ```
+
+### Definining different scenarios
+You can define different scenarions by splitting the string with a comma `,`.\
+To every segment divided by a comma you **HAVE TO** use the Escape Role Notation defined in the previous paragraph!\
+\
+Let's take `role_after_escape: 'IR:Spectator,IR:NtfPrivate,IR:ChaosRifleman'`\
+\
+The plugin will see these segments:
+```
+[1] -> IR:Spectator
+[2] -> IR:NtfPrivate
+[3] -> IR:ChaosRifleman
+```
+The first number is really important: it indicate the scenario.\
+Currently there are 5 scenarions implemented:
+```
+[1] -> Escape while not cuffed
+[2] -> Escape while cuffed by NTFs
+[3] -> Escape while cuffed by Chaos
+[4] -> Escape while cuffed by Scientists
+[5] -> Escape while cuffed by ClassDs
+```
+\
+Now probably can be more easy to associate the scenario with the given string:
+```
+Escape while not cuffed -> IR:Spectator
+Escape while cuffed by NTFs -> IR:NtfPrivate
+Escape while cuffed by Chaos -> IR:ChaosRifleman
+Escape while cuffed by Scientists -> Nothing: spawn evaluated by the game itself
+Escape while cuffed by ClassDs -> Nothing: spawn evaluated by the game itself
+```
+
+## Health management
+You can manage Health, Max Health and the Hume Shield through the `HealtBehaviour` class.\
+Here the params:
+### C#
+```csharp
+        public float Amount { get; set; } = 100;
+        public float Maximum { get; set; } = 100;
+        public float HumeShield { get; set; } = 0;
+```
+### YAML
+```yaml
+    amount: 100
+    maximum: 100
+    hume_shield: 0
+```
+> [!CAUTION]
+> The `hume_shield` value won't be displayed if the role is not an SCP but the shield will be there and will be active!
+
+## Artificial Health (AHP) management
+You can manage the Artificial Health (AHP) and the related params through the class `AhpBehaviour`.\
+Here the params:
+### C#
+```csharp
+        public float Amount { get; set; } = 0;
+        public float Limit { get; set; } = 75;
+        public float Decay { get; set; } = 1.2f;
+        public float Efficacy { get; set; } = 0.7f;
+        public float Sustain { get; set; } = 0f;
+        public bool Persistant { get; set; } = false;
+```
+### YAML
+```yml
+    amount: 0
+    limit: 75
+    decay: 1.2
+    efficacy: 0.7
+    sustain: 0
+    persistant: false
+```
+
+## Stamina management
+You can also handle the stamina through it's class, `StaminaBehaviour`.\
+Here the params:
+### C#
+```csharp
+        public float RegenMultiplier { get; set; } = 1;
+        public float UsageMultiplier { get; set; } = 1;
+        public bool Infinite { get; set; } = false;
+```
+### YAML
+```yml
+    regen_multiplier: 1
+    usage_multiplier: 1
+    infinite: false
+```
+
+## Spawn Behaviour
+Every param that is supposed to handle the spawn of the role has now been grouped into a single class, in order to make the things more easy for other plugins to use **UCR** while using also their spawn system.\
+Here the params:
+### C#
+```csharp
+        public List<RoleTypeId> CanReplaceRoles { get; set; } = new()
+        {
+            RoleTypeId.ClassD
+        };
+        public int MaxPlayers { get; set; } = 10;
+        public int MinPlayers { get; set; } = 1;
+        public int SpawnChance { get; set; } = 60;
+        public SpawnLocationType Spawn { get; set; } = SpawnLocationType.RoomsSpawn;
+        public List<ZoneType> SpawnZones { get; set; } = new();
+        public List<RoomType> SpawnRooms { get; set; } = new()
+        {
+            RoomType.LczClassDSpawn
+        };
+        public Vector3 SpawnPosition { get; set; } = new();
+        public Vector3 SpawnOffset { get; set; } = new();
+        public string? RequiredPermission { get; set; } = string.Empty;
+```
+### YAML
+```yaml
+    max_players: 5
+    min_players: 1
+    spawn_chance: 60
+    can_replace_roles:
+    - ClassD
+    spawn: RoomsSpawn
+    spawn_zones: []
+    spawn_rooms:
+    - LczToilets
+    spawn_position:
+      x: 0
+      y: 0
+      z: 0
+    spawn_offset:
+      x: 0
+      y: 0
+      z: 0
+```
+
+### `List<[enum]RoleTypeId> can_replace_roles`
+Defines the roles that can be replaced by this custom role.
+For example if the list contains only `NtfPrivate` a `NtfCaptain` won't never be this role.
+### `int max_players`
+The max number of players that can be spawned with this role.
+### `int min_players`
+The minimum number of players in the server to allow the spawn of this role.
+### `int spawn_chance`
+Defines the spawn chance for this role in percentage, `0` is never and `100` is always
+### `[enum]SpawnLocationType spawn`
+Define the spawn location type, read more [here](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#defining-the-spawn-location-with-spawnlocationtype)
+### `List<[enum]ZoneType> spawn_zones`
+Define a list of zones that will be the spawnpoint for the role if spawn is ZoneSpawn. The choice is randomic.
+### `List<[enum]RoomTypeId> spawn_rooms`
+Define a list of rooms that will be the spawnpoint for the role if spawn is RoomsSpawn. The choice is randomic.
+### `Vector3 spawn_position`
+Define the spawn position by x, y and z if spawn is PositionSpawn. - [[Note]](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#vector3-notation-for-external-custom-roles)
+### `Vector3 spawn_offset`
+Change the spawn coordinates by adding or removing.
+### `string required_permission`
+If not null or empty impose that only players with that permission can spawn as this role.
