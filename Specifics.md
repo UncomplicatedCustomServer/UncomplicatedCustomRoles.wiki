@@ -60,6 +60,23 @@ The `effect` property of UCR is an array so you can add how much effect as you w
 As **v1.6.7** to have infinite effect(s) you must put the `duration` to a value less than `0` (for example `-1`).\
 The `removable` param, which is effective only for infinite effects, let you choose if `SCP-500` can clear or not the effect
 
+## Nickname manager
+From `v3.0.0` the nickname feature has been added (again!).\
+### Multiple nicknames
+You can choose multiple nicknames and UCR will pick one.\
+Just split them with a comma (`,`):
+```
+nickname: 'Fox,UwU,Dr.Agenda is a Furry,HELLO,Italy
+```
+### Available placeholders
+You can also use placeholders in order to customize nicknames.\
+Available:
+```
+%nick% -> Player's nickname
+%rand% -> Random 1 digit number
+%dnumber% -> Random 4 digit number
+```
+
 ## The big YAML dilemma
 You probably happened to have an incredible 2000-line error due to the YAML parser finding something it doesn't like and then breaking down.<br>
 To locate the error so you scramble online to put the YAML into a validator and what does it say? **YAML is Valid**<br>
@@ -77,6 +94,13 @@ The data are saved according to the planned European regulations (GDPR) and it i
 
 > [!TIP]  
 > To disable this function, create a file named `.nohttp` in the `UncomplicatedCustomRoles` folder!
+
+## Is Friend Of
+The `is_friend_of` is a param that will allow you to choose which teams can't damage (and be damaged) by this custom role.\
+To add multiple team simply add a comma (`,`):
+```yaml
+is_friend_of: SCPs, ChaosInsurgency
+```
 
 ## Role After Escape
 From `v3.0.0` you'll be able to choose the role of the player after escaping in every scenario, even when it's cuffed.\
