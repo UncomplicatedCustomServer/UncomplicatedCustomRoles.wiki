@@ -129,7 +129,7 @@ The Id to indentify the role, the plugin will refer to the custom role with this
 The name of the custom role, it will appear under the player name
 ### `string nickname`
 The nickname(s) that will be given to the custom role, divided by a comma (`,`).\
-See more in the specifics at [this link](landing)
+See more in the specifics at [this link](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#nickname-manager)
 ### `string custom_info`
 Custom info, will be shown under the role name
 ### `string badge_name`
@@ -142,18 +142,18 @@ Defines the role that this custom role will be spawned as
 You will be visible as this role to others but for the game you will be the first role defined.<br>Set equal to the `role` to disable
 ### `[enum]Team is_friend_of`
 With this value you can decide which teams can't damage (and be damaged) by this custom role.\
-Read more in the specifics at [this link](landing)!
+Read more in the specifics at [this link](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#is-friend-of)!
 ### `HealthBehaviour health`
 The health settings contained inside a specific class.\
-Read more in the specifics at [this link](landing)!
+Read more in the specifics at [this link](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#health-management)!
 ### `AhpBehaviour ahp`
 The ahp (artificial health) settings contained inside a specific class.\
-Read more in the specifics at [this link](landing)!
+Read more in the specifics at [this link](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#artificial-health-ahp-management)!
 ### `List<UCREffect> effects`
 Add effects to a role, read more [here](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#the-ucr-effect-object)
 ### `StaminaBehaviour stamina`
 The stamina settings contained inside a specific class.\
-Read more in the specifics at [this link](landing)!
+Read more in the specifics at [this link](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#stamina-management)!
 ### `bool can_escape`
 Choose if the role can escape or not.
 ### `string? role_after_escape`
@@ -182,7 +182,7 @@ If it's `1` then nothing will change.\
 If for example the `damage_miltiplier` is `2` and the damage is `20` the real damage will be `40`.
 ### `SpawnBehaviour spawn_settings`
 The spawn options contained in a specific class.\
-Read more in the specifics at [this link](landing)
+Read more in the specifics at [this link](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#spawn-behaviour)
 ### `bool ignore_spawn_system`
 If `true` the internal spawn system of UCR won't consider this role.
 
