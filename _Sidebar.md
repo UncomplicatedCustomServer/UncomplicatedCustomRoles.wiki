@@ -17,10 +17,16 @@
 - [Specifics](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics)
   * [Spawn location with `SpawnLocationType`](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#defining-the-spawn-location-with-spawnlocationtype)
   * [EXILED Enums](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#exiled-enums)
+  * [Nickname manager](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#nickname-manager)
   * [UCR `Effect` object](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#the-ucr-effect-object)
   * [The YAML dilemma](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#the-big-yaml-dilemma)
   * [UCS Domination System](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#ucs-domination-system)
+  * [Is Friend Of](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#is-friend-of)
   * [Role After Escape](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#role-after-escape)
+  * [Health management](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#health-management)
+  * [AHP management](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#artificial-health-ahp-management)
+  * [Stamina management](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#stamina-management)
+  * [Spawn Behaviour](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#spawn-behaviour)
 
 ### Need more help?
 ### >> [Join our Discord server](https://discord.gg/5StRGu8EJV) <<
