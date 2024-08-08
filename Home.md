@@ -53,7 +53,7 @@ custom_roles:
 - id: 1
   name: Janitor
   nickname: 
-  custom_info: Clean the Light Containment Zone.
+  custom_info: Janitor
   badge_name: ""
   badge_color: ""
   role: ClassD
@@ -126,7 +126,7 @@ Let's analyze together every single option here:
 ### `int id`
 The Id to indentify the role, the plugin will refer to the custom role with this Id so it must be unique.
 ### `string name`
-The name of the custom role, it will appear under the player name
+The name of the custom role, it won't appear anywhere on the player as it's just a way for server owners to distinguish a custom role.
 ### `string nickname`
 The nickname(s) that will be given to the custom role, divided by a comma (`,`).\
 See more in the specifics at [this link](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#nickname-manager)
