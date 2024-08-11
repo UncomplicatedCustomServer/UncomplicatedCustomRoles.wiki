@@ -2,12 +2,12 @@ Welcome to the **UncomplicatedCustomRoles** or **UCR** official wiki!<br>
 Here you'll find tutorials to configure our plugin for a perfect experience!
 
 > [!NOTE]
-> This documentation is for the `v3.0.0` of UncomplicatedCustomRoles
+> This documentation is for the `v3.5.0` of UncomplicatedCustomRoles
 
 # How to install UCR
 UncomplicatedCustomRole is really easy to install: download the `.dll` file from the [latest realese](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/releases/latest) and put it inside the **`EXILED/Plugins`** folder.<br>
 You should use the latest version of EXILED.<br><br>
-At this time (`13/07/2024`) this plugin is supporting EXILED >= `v8.9.6`
+At this time (`13/07/2024`) this plugin is supporting EXILED >= `v8.11.0`
 
 # How to configure UCR
 You can put the custom role in any file inside the `UncomplicatedCustomRoles` folder, it will be loaded anyway.
@@ -26,19 +26,20 @@ We put the `YAML` one underneath :D
         public abstract string BadgeColor { get; set; }
         public abstract RoleTypeId Role { get; set; }
         public abstract RoleTypeId RoleAppearance { get; set; }
-        public abstract Team? IsFriendOf { get; set; }
+        public abstract List<Team> IsFriendOf { get; set; }
         public abstract HealthBehaviour Health { get; set; }
         public abstract AhpBehaviour Ahp { get; set; }
-        public abstract List<UCREffect>? Effects { get; set; }
+        public abstract List<Effect>? Effects { get; set; }
         public abstract StaminaBehaviour Stamina { get; set; }
         public abstract int MaxScp330Candies { get; set; }
         public abstract bool CanEscape { get; set; }
-        public abstract string? RoleAfterEscape { get; set; }
+        public abstract Dictionary<string, string> RoleAfterEscape { get; set; }
         public abstract Vector3 Scale { get; set; }
         public abstract string SpawnBroadcast { get; set; }
         public abstract ushort SpawnBroadcastDuration { get; set; }
         public abstract string SpawnHint { get; set; }
         public abstract float SpawnHintDuration { get; set; }
+        public abstract Dictionary<ItemCategory, sbyte> CustomInventoryLimits { get; set; }
         public abstract List<ItemType> Inventory { get; set; }
         public abstract List<uint> CustomItemsInventory { get; set; }
         public abstract Dictionary<AmmoType, ushort> Ammo { get; set; }
@@ -49,75 +50,72 @@ We put the `YAML` one underneath :D
 ### YAML
 Ok you should understand this
 ```yaml
-custom_roles:
-- id: 1
-  name: Janitor
-  nickname: 
-  custom_info: Janitor
-  badge_name: ""
-  badge_color: ""
-  role: ClassD
-  role_appearance: ClassD
-  is_friend_of: 
-  health:
-    amount: 100
-    maximum: 100
-    hume_shield: 0
-  ahp:
-    amount: 0
-    limit: 75
-    decay: 1.2
-    efficacy: 0.7
-    sustain: 0
-    persistant: false
-  effects:
-  - effect_type: MovementBoost
-    duration: -1
-    intensity: 1
-    removable: false
-  stamina:
-    regen_multiplier: 1
-    usage_multiplier: 1
-    infinite: false
-  max_scp_330_candies: 2
-  can_escape: true
-  role_after_escape: ""
-  scale:
-    x: 0
-    y: 0
-    z: 0
-  spawn_broadcast: |-
-    You are a <color=orange><b>Janitor</b></color>!
-    Clean the Light Containment Zone!
-  spawn_broadcast_duration: 5
-  spawn_hint: This is an hint shown when you spawn as a Janitor!
-  spawn_hint_duration: 3
-  inventory:
-  - Flashlight
-  - KeycardJanitor
-  custom_items_inventory: []
-  ammo:
-    Nato9: 5
-  damage_multiplier: 1
-  spawn_settings:
-    max_players: 5
-    min_players: 1
-    spawn_chance: 60
-    can_replace_roles:
-    - ClassD
-    spawn: RoomsSpawn
-    spawn_zones: []
-    spawn_rooms:
-    - LczToilets
-    spawn_position:
-      x: 0
-      y: 0
-      z: 0
-    spawn_offset:
-      x: 0
-      y: 0
-      z: 0
-  ignore_spawn_system: false
+id: 1
+name: 'Janitor'
+nickname: ""
+custom_info: 'Janitor'
+badge_name: 'Janitor'
+badge_color: 'pumpkin'
+role: ClassD
+role_appearance: ClassD
+is_friend_of: []
+health:
+  amount: 100
+  maximum: 100
+  hume_shield: 0
+ahp:
+  amount: 0
+  limit: 75
+  decay: 1.20000005
+  efficacy: 0.699999988
+  sustain: 0
+  persistant: false
+effects:
+- effect_type: MovementBoost
+  duration: -1
+  intensity: 1
+  removable: false
+stamina:
+  regen_multiplier: 1
+  usage_multiplier: 1
+  infinite: false
+max_scp330_candies: 2
+can_escape: true
+role_after_escape:
+  default: InternalRole Spectator
+  cuffed by InternalTeam ChaosInsurgency: InternalRole ClassD
+scale:
+  x: 0
+  y: 0
+  z: 0
+spawn_broadcast: |-
+  You are a <color=orange><b>Janitor</b></color>!
+  Clean the Light Containment Zone!
+spawn_broadcast_duration: 5
+spawn_hint: 'This is an hint shown when you spawn as a Janitor!'
+spawn_hint_duration: 3
+custom_inventory_limits:
+  Medical: 2
+inventory:
+- Flashlight
+- KeycardJanitor
+custom_items_inventory: []
+ammo:
+  Nato9: 5
+damage_multiplier: 1
+spawn_settings:
+  can_replace_roles:
+  - ClassD
+  max_players: 5
+  min_players: 1
+  spawn_chance: 60
+  spawn: RoomsSpawn
+  spawn_zones: []
+  spawn_rooms:
+  - LczToilets
+  spawn_point: ""
+  required_permission: ""
+ignore_spawn_system: false
 ```
 > [!TIP]
 > If you read `[enum]` and is not in this docs you probably should go see [here](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#exiled-enums)!
@@ -133,14 +131,15 @@ See more in the specifics at [this link](https://github.com/UncomplicatedCustomS
 ### `string custom_info`
 Custom info, will be shown under the role name
 ### `string badge_name`
-The name that will appear on the badge, leave it empty to disable the badge function
+The name that will appear on the badge, leave it empty to disable the badge function.\
+See more in the specifics at [this link](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#nickname-manager)
 ### `string badge_color`
 The color of the badge, leave it empty to disable the badge function
 ### `[enum]RoleTypeId role`
 Defines the role that this custom role will be spawned as
 ### `[enum]RoleTypeId role_appearance`
 You will be visible as this role to others but for the game you will be the first role defined.<br>Set equal to the `role` to disable
-### `[enum]Team is_friend_of`
+### `List<[enum]Team> is_friend_of`
 With this value you can decide which teams can't damage (and be damaged) by this custom role.\
 Read more in the specifics at [this link](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#is-friend-of)!
 ### `HealthBehaviour health`
@@ -156,10 +155,10 @@ The stamina settings contained inside a specific class.\
 Read more in the specifics at [this link](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#stamina-management)!
 ### `bool can_escape`
 Choose if the role can escape or not.
-### `string? role_after_escape`
+### `Dictionary<string, string> role_after_escape`
 Choose the role that this player should get after escaped.\
 -> ⚠️ Please see this page of the wiki related to this topic: [UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#role-after-escape)!\
-Set it to null (so leave it empty) if you want the game to choose, otherwise see [this page](https://discord.com/channels/656673194693885975/1168331896187519086) for more examples.
+Set it to `{}` if you want the game to choose, otherwise see [this page](https://discord.com/channels/656673194693885975/1168331896187519086) for more examples.
 ### `Vector3 scale`
 Set the player scale. y is the height - [[Note]](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#vector3-notation-for-external-custom-roles)
 ### `string spawn_broadcast`
@@ -170,6 +169,10 @@ Defines for how long the broadcast will be shown
 This hint will be showed to the player when spawn as this custom role
 ### `float spawn_hint_duration`
 Defines for how long the hint will be shown
+### `Dictionary<[enum]ItemCategory, sbyte> custom_inventory_limits`
+Change the inventory limits for this custonmrole for each `ItemCategory`.\
+> [!IMPORTANT]  
+> You can only **REDUCE** inventory limits and not increase them!
 ### `List<[enum]ItemTypeId> inventory`
 A list of all of the items that will be given to the player when spawn as this custom class
 ### `List<int> custom_items_inventory`
@@ -191,16 +194,14 @@ If `true` the internal spawn system of UCR won't consider this role.
 In fact you can create configurations of independent custom roles in as many files as you want, as long as they are in the `UncomplicatedCustomRoles` folder will be loaded.
 The files will have to have this format:
 ```yaml
-custom_roles:
-  - id: 1
-    name: Zio pera
-    ....
-  - id: 2
-    name: Thunder
-    ....
+id: 1
+name: ...
+...
 ```
 Instead, if the role is put in a folder inside the `UncomplicatedCustomRoles` folder then will be loaded only when the current server port will be equal to the folder name.\
-So, if you put a `janitor.yaml` inside the `UncomplicatedCustomRoles/1234` folder the role will be loaded only when the port will be `1234`.
+So, if you put a `janitor.yaml` inside the `UncomplicatedCustomRoles/1234` folder the role will be loaded only when the port will be `1234`.\
+> [!NOTE]  
+> Every single file can contain **only and only one** CustomRole!
 
 
 ## Any problem or question?
