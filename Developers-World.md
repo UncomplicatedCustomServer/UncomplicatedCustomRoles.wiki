@@ -1,5 +1,10 @@
 **UncomplicatedCustomRoles** has a really easy to use APIs to allow developers to work with the plugin.
 
+> [!CAUTION]
+> **The documentation for developers is stopped at `v2.2.0`; `v3.5.0` brought major changes.**\
+> We have planned a rework of the wiki but it will definitely take some time.\
+> In the meantime you can ask for help directly from the development team on our Discord server!
+
 ## The `ICustomRole` interface
 This interface has every information that **UCR** needs to handle a custom role.\
 You can create a class that implements this interface (like `MyIncredibleClass : ICustomRole`) or you can just create a new istance of the `UncomplicatedCustomRoles.Elements.CustomRole` class.
