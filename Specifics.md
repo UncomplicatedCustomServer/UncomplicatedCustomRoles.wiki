@@ -7,9 +7,9 @@ The plugin, having a full customization perspective provides a wide choice for s
 - `CompleteRandomSpawn`
 - `ZoneSpawn`
 - `RoomsSpawn`
-- `PositionSpawn`
 - `KeepRoleSpawn`
 - `KeepCurrentPositionSpawn`
+- SpawnPointSpawn
 
 ### CompleteRandomSpawn
 This flag means that this role will be spawned in a random room of the facility.
@@ -24,6 +24,8 @@ This flag means that you can define the spawn position using coordinates (x, y, 
 With this flag the CustomRole will spawn in its RoleType's position.
 ### KeepCurrentPositionSpawn
 You'll keep the current player position while becoming a custom role.
+### SpawnPointSpawn
+The role will be spawned at the given SpawnPoint if defined
 
 ## EXILED Enums
 Many enums are not defined by us but by EXILED, so please take a look at these:
@@ -34,6 +36,12 @@ Many enums are not defined by us but by EXILED, so please take a look at these:
 - [EffectType](https://discord.com/channels/656673194693885975/1172647045237067788)
 - [RoleType](https://discord.com/channels/656673194693885975/1168331896187519086/1168331896187519086)
 
+## UCR SpawnPoints
+Since version v3.5.0 we have implemented SpawnPoints that you can use to spawn roles to a precise location in a precise room each round: even when the map changes the SpawnPoint remains constant being tied to the room.
+SpawnPoints are tied to the IP and the server port: in case you simply want to transfer an existing configuration from one port to another you can do it by command while for transfer between different IPs you need to contact us.
+> [!CAUTION]
+> SpawnPoints are stored for convenience and security on our cloud (UCS cloud) so we have imposed limits (although very large): maximum 35 SpawnPoints per port and a maximum of 10 ports per IP.
+You can create and manage your SpawnPoints via the `ucr spawnpoint` subcommand.
 
 ## The UCR Effect object
 UncomplicatedCustomRoles, to make its job easier uses a custom object for defining the effects that are given to a role.
@@ -75,13 +83,15 @@ Available:
 %nick% -> Player's nickname
 %rand% -> Random 1 digit number
 %dnumber% -> Random 4 digit number
+%unitid% -> Current unit Id (for FoundationForces)
+%unitname% -> Current unit name (for FoundationForces)
 ```
 
 ## The big YAML dilemma
 You probably happened to have an incredible 2000-line error due to the YAML parser finding something it doesn't like and then breaking down.<br>
 To locate the error so you scramble online to put the YAML into a validator and what does it say? **YAML is Valid**<br>
 Wtf?<br><br>
-I'll explain, the validator doesn't check the types of each variable, EXILED does and it gets upset if you get something wrong so you might have put a `float` instead of an `int`, who knows.
+I'll explain, the validator doesn't check the types of each variable, EXILED does and it gets upset if you get something wrong so you might have put a `int` instead of a `string`, who knows.
 
 ## UCS Domination System
 The plugin includes an automatic feature for statistical purposes that sends a request (ping) to our servers to register it as a UCS family plugin owner.\
@@ -97,55 +107,31 @@ The data are saved according to the planned European regulations (GDPR) and it i
 
 ## Is Friend Of
 The `is_friend_of` is a param that will allow you to choose which teams can't damage (and be damaged) by this custom role.\
-To add multiple team simply add a comma (`,`):
+The param is a `List<Team>` (array) so the syntax will be the following:
 ```yaml
-is_friend_of: SCPs, ChaosInsurgency
+is_friend_of:
+- SCPs
+- ChaosInsurgency
 ```
 
 ## Role After Escape
-From `v3.0.0` you'll be able to choose the role of the player after escaping in every scenario, even when it's cuffed.\
-To ensure maximum customization, we implemented a system for role decision after escaping with a special notation.\
+Version `v3.5.0` also brought major changes for the `role_after_escape` function as we wanted to make it as user-friendly and easy to use as possible without at the same time going to overload the plugin.
+That`s why we chose this new, easier, faster and more intuitive syntax that will allow you to choose what will happen to the player in these scenarios:
+- Escaped without handcuffs
+- Escaped handcuffed by a CustomRole
+- Escaped handcuffed by a vanilla Team
+The syntax is the following:\
 ```yaml
-role_after_escape: 'XX:Id'
+role_after_escape:
+  <condition>: <result>
+  # This is the example condition for the cuffed escape
+  cuffed by <CustomRole/InternalTeam> <CustomRole Id/InternalTeam enum>: <InternalRole/CustomRole> <InternalRole enum/CustomRole Id>
 ```
-`XX` -> It is used to indicate whether you want to indicate a basic SCP:SL role or a custom role created with the plugin. `IR` stands for "Internal Role" so a basis SCP:SL role, `CR` stands for "Custom Role" so a role created with the plugin.
-`Id` -> The `int` Id (or `RoleTypeId`) of the role.
-
+Example:
 ```yaml
-role_after_escape: 'IR:0'         # Will spawn the internal role with the Id 0, so SCP-173.
-role_after_escape: 'IR:Scp173'    # Will spawn the internal role with the RoleTypeId Scp173, so SCP-173.
-role_after_escape: 'CR:1'         # Will spawn the custom role with the Id 1, so for example Janitor.
-```
-
-### Definining different scenarios
-You can define different scenarions by splitting the string with a comma `,`.\
-To every segment divided by a comma you **HAVE TO** use the Escape Role Notation defined in the previous paragraph!\
-\
-Let's take `role_after_escape: 'IR:Spectator,IR:NtfPrivate,IR:ChaosRifleman'`\
-\
-The plugin will see these segments:
-```
-[1] -> IR:Spectator
-[2] -> IR:NtfPrivate
-[3] -> IR:ChaosRifleman
-```
-The first number is really important: it indicate the scenario.\
-Currently there are 5 scenarions implemented:
-```
-[1] -> Escape while not cuffed
-[2] -> Escape while cuffed by NTFs
-[3] -> Escape while cuffed by Chaos
-[4] -> Escape while cuffed by Scientists
-[5] -> Escape while cuffed by ClassDs
-```
-\
-Now probably can be more easy to associate the scenario with the given string:
-```
-Escape while not cuffed -> IR:Spectator
-Escape while cuffed by NTFs -> IR:NtfPrivate
-Escape while cuffed by Chaos -> IR:ChaosRifleman
-Escape while cuffed by Scientists -> Nothing: spawn evaluated by the game itself
-Escape while cuffed by ClassDs -> Nothing: spawn evaluated by the game itself
+role_after_escape:
+  default: InternalRole Spectator
+  cuffed by InternalTeam ChaosInsurgency: InternalRole ClassD
 ```
 
 ## Health management
@@ -222,8 +208,7 @@ Here the params:
         {
             RoomType.LczClassDSpawn
         };
-        public Vector3 SpawnPosition { get; set; } = new();
-        public Vector3 SpawnOffset { get; set; } = new();
+        public string? SpawnPoint { get; set; } = null
         public string? RequiredPermission { get; set; } = string.Empty;
 ```
 ### YAML
@@ -237,14 +222,8 @@ Here the params:
     spawn_zones: []
     spawn_rooms:
     - LczToilets
-    spawn_position:
-      x: 0
-      y: 0
-      z: 0
-    spawn_offset:
-      x: 0
-      y: 0
-      z: 0
+    spawn_point:
+    required_permissions
 ```
 
 ### `List<[enum]RoleTypeId> can_replace_roles`
@@ -262,9 +241,7 @@ Define the spawn location type, read more [here](https://github.com/FoxWorn3365/
 Define a list of zones that will be the spawnpoint for the role if spawn is ZoneSpawn. The choice is randomic.
 ### `List<[enum]RoomTypeId> spawn_rooms`
 Define a list of rooms that will be the spawnpoint for the role if spawn is RoomsSpawn. The choice is randomic.
-### `Vector3 spawn_position`
-Define the spawn position by x, y and z if spawn is PositionSpawn. - [[Note]](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/wiki/Specifics#vector3-notation-for-external-custom-roles)
-### `Vector3 spawn_offset`
-Change the spawn coordinates by adding or removing.
+### `string? spawn_point`
+The name of the targeted SpawnPoint.
 ### `string required_permission`
 If not null or empty impose that only players with that permission can spawn as this role.
