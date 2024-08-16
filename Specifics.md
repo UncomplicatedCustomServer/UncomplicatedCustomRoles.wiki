@@ -9,7 +9,7 @@ The plugin, having a full customization perspective provides a wide choice for s
 - `RoomsSpawn`
 - `KeepRoleSpawn`
 - `KeepCurrentPositionSpawn`
-- SpawnPointSpawn
+- `SpawnPointSpawn`
 
 ### CompleteRandomSpawn
 This flag means that this role will be spawned in a random room of the facility.
