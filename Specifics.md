@@ -116,7 +116,7 @@ is_friend_of:
 
 ## Role After Escape
 Version `v3.5.0` also brought major changes for the `role_after_escape` function as we wanted to make it as user-friendly and easy to use as possible without at the same time going to overload the plugin.
-That`s why we chose this new, easier, faster and more intuitive syntax that will allow you to choose what will happen to the player in these scenarios:
+That's why we chose this new, easier, faster and more intuitive syntax that will allow you to choose what will happen to the player in these scenarios:
 - Escaped without handcuffs
 - Escaped handcuffed by a CustomRole
 - Escaped handcuffed by a vanilla Team
