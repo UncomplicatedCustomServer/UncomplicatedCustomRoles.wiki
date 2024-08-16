@@ -170,7 +170,7 @@ This hint will be showed to the player when spawn as this custom role
 ### `float spawn_hint_duration`
 Defines for how long the hint will be shown
 ### `Dictionary<[enum]ItemCategory, sbyte> custom_inventory_limits`
-Change the inventory limits for this custonmrole for each `ItemCategory`.\
+Change the inventory limits for this custom role for each `ItemCategory`.
 > [!IMPORTANT]  
 > You can only **REDUCE** inventory limits and not increase them!
 ### `List<[enum]ItemTypeId> inventory`
