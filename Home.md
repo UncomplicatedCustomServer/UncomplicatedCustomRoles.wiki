@@ -199,7 +199,7 @@ name: ...
 ...
 ```
 Instead, if the role is put in a folder inside the `UncomplicatedCustomRoles` folder then will be loaded only when the current server port will be equal to the folder name.\
-So, if you put a `janitor.yaml` inside the `UncomplicatedCustomRoles/1234` folder the role will be loaded only when the port will be `1234`.\
+So, if you put a `janitor.yaml` inside the `UncomplicatedCustomRoles/1234` folder the role will be loaded only when the port will be `1234`.
 > [!NOTE]  
 > Every single file can contain **only and only one** CustomRole!
 
