@@ -58,7 +58,7 @@ if (player.TryGetSummonedInstance(out SummonedCustomRole role))
   // Your code...
 ```
 
-## Register a Custom Role
+## Create a Custom Role
 Through your own plugin you can create your own Custom Roles and import them within UCR.\
 However, we must first distinguish the types of Custom Roles that you can manage with UCR.
 - [`ICustomRole`](#icustomrole): the basic interface of a Custom Role: you will have to implement all members of the interface yourself
