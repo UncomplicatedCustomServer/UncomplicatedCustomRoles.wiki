@@ -20,7 +20,7 @@ This class also handles many aspects of the role, such as mechanics, Custom Modu
 This class also saves the player's original information (such as any public tags, custom nicknames, and the like) so that these values are reassigned when the Custom Role is removed (either by the plugin then forcedly or by plugin events).\
 Each instance of `SummonedCustomRole` (which thus fully represents a player with a Custom Role) is saved in a list in the static variable `SummonedCustomRole.List`.
 
-### Extension
+## Extension
 For faster management of players (and their related Custom Roles), UCR implements an extension that allows you to perform some quick actions by having the Player.
 | Function name | Args | Return | Description | Note |
 |---|---|---|---|---|
