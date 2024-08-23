@@ -201,3 +201,96 @@ namespace UCRExample
 UncomplicatedCustomRoles.API.Features.CustomRole.Register(new AnotherCustomRole());
 ```
 
+## Coroutine Custom Role
+Through UCR, it is possible to already set up a role with a `Coroutine` within it, that is, an action that repeats from when a Player becomes that role until it is removed from him.\
+In order to use this very cool feature you need to implement the `ICoroutineRole` interface within your Custom Role.\
+Example:
+```csharp
+namespace UCRExample
+{
+    [PluginCustomRole]
+    internal class MyCoroutineCustomRole : CustomRole, ICoroutineRole
+    {
+        public override int Id { get; set; } = 56;
+
+        public CoroutineHandle CoroutineHandler { get; set; }
+
+        public float TickRate { get; set; } = 5f;
+
+        public long Frame { get; set; } = -1;
+
+        public void Tick(SummonedCustomRole roleInstance)
+        {
+            roleInstance.Player.ShowHint("UWU", 1f);
+        }
+    }
+}
+```
+In this example, when the player receives this custom role it will display a hint containing “UWU” for 1 second: this is every 5 seconds.
+- `float TickRate`: Every how many seconds should the `Tick()` function invoked
+- `float Frame`: Every iteration (Invoke of `Tick()`) `1` is added to this variable ( so `Frame++` )
+- `CoroutineHandle CoroutineHandler`: the handler of the coroutine: in this way you can manage it by yourself!
+
+> [!TIP]
+> `ICoroutineRole` can be also used with `EventCustomRole`!
+
+## Custom Modules
+Version v4.0.0 also brought Custom Modules.\
+These we can see as hard-coded “skills” in the plugin.\
+The official Custom Modules have a CustomFlag assigned to them by the system so that the plugin can infer which Custom Modules to load for a certain role.\
+\
+Custom Modules can also be seen as “disks” that are inserted and removed at will from an instance or more of the `SummonedCustomRoles` class: these disks contain additional functionality.\
+And just think, you too can create and insert these disks!
+
+### Creating a Custom Module
+All Custom Modules must implement the abstract class `CustomModule` in order to function.\
+That class has two constructors: one with no arguments and the other with a single argument: `SummonedCustomRole`.
+Depending on your requirements:
+- Choose the empty constructor (you can also not define it) if the functionality you create does not require an instance of the `SummonedCustomRole` class with which it is associated
+- Choose the constructor with the class `SummonedCustomRole` if the functionality you create does not require an instance of the class with which it is associated
+Example:
+```csharp
+namespace UCRExample
+{
+    internal class AutoDoorBypassModule : CustomModule
+    { }
+}
+```
+```csharp
+namespace UCRExample
+{
+    internal class PetModule : CustomModule
+    {
+        public PetModule(SummonedCustomRole role) : base(role) 
+        { }
+    }
+}
+```
+
+### Adding a Custom Module to a SummonedCustomRole
+Adding the Custom Module to the SummonedCustomRole instance you want is critical to enabling its functionality.
+For this you can interface to the `UncomplicatedCustomRoles.AddModule<T>()` of the class.
+```csharp
+role.AddModule<PetModule>();
+```
+
+### Managing a Custom Module
+There are also functions dedicated to managing the Custom Module(s) present.
+```csharp
+// Check if the instance has the PetModule
+if (role.HasModule<PetModule>())
+  // Present!
+
+// Try to get the instance of the module PetModule
+if (role.Get(out PetModule module))
+  module.Execute();
+
+// Get a list of modules with the same base
+role.GetModules<ReallyNumerousModule>().Length; // omg 13!
+
+// Get a single Custom Module
+role.GetModule<PetModule>();
+
+// Remove the module
+role.RemoveModule<PetModule>();
+```
