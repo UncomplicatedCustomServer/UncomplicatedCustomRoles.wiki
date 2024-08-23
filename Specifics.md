@@ -100,7 +100,7 @@ The following data is transmitted in the request:
 - The UCR version that you're using
 - The number of cores that your server have
 
-The data are saved according to the planned European regulations (GDPR) and it is possible at any time to access them, request rectification, deletion or portability by writing to me on Discord!
+The data are saved according to the planned European regulations (GDPR) and it is possible at any time to access them, request rectification, deletion or portability by writing to me on Discord or send me an email (`foxworn3365 AT gmail.com`)!
 
 > [!TIP]  
 > To disable this function, create a file named `.nohttp` in the `UncomplicatedCustomRoles` folder!
