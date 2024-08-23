@@ -120,7 +120,7 @@ That's why we chose this new, easier, faster and more intuitive syntax that will
 - Escaped without handcuffs
 - Escaped handcuffed by a CustomRole
 - Escaped handcuffed by a vanilla Team
-The syntax is the following:\
+The syntax is the following:
 ```yaml
 role_after_escape:
   <condition>: <result>
