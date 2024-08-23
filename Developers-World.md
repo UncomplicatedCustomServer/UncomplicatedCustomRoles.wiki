@@ -11,7 +11,7 @@ There are mainly two levels:
 UncomplicatedCustomRoles treats all roles that are registered as instances of a class that implements the `ICustomRole` interface: this then allows API users to be able to create custom classes that implement the interface!\
 When a role is loaded its instance is single: it is saved in a `Dictionary<TKey, TValue>` and thus can be retrieved-and modified-at any time: however, this modification is not applied instantaneously to players who have already obtained the role before the modification.
 > [!TIP]
-> Given how C# works, you can edit a role from the source dictionary, and statistics that are updated in real time (such as Hume Shield regeneration) will be automatically updated without the need to give the player the custom role again.
+> As how C# works, you can edit a role from the source dictionary, and statistics that are updated in real time (such as Hume Shield regeneration) will be automatically updated without the need to give the player the custom role again.
 
 ### Custom Role as applied to a Player
 Instead, UCR handles a role differently when it is assigned to a player.\
