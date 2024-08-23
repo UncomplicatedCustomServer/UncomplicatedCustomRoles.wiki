@@ -142,12 +142,16 @@ Here the params:
         public float Amount { get; set; } = 100;
         public float Maximum { get; set; } = 100;
         public float HumeShield { get; set; } = 0;
+        public float HumeShieldRegenerationAmount { get; set; } = 2;
+        public float HumeShieldRegenerationDelay { get; set; } = 7.5f;
 ```
 ### YAML
 ```yaml
     amount: 100
     maximum: 100
     hume_shield: 0
+    hume_shield_regeneration_amout: 2
+    hume_shield_regeneration_delay: 7.5
 ```
 > [!CAUTION]
 > The `hume_shield` value won't be displayed if the role is not an SCP but the shield will be there and will be active!
