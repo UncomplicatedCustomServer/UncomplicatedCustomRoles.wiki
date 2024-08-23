@@ -28,6 +28,8 @@
   * [AHP management](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#artificial-health-ahp-management)
   * [Stamina management](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#stamina-management)
   * [Spawn Behaviour](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#spawn-behaviour)
+- [Custom Flags](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Custom-Flags)
+  * [Available Flags](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Custom-Flags#available-flags)
 
 ### Need more help?
 ### >> [Join our Discord server](https://discord.gg/5StRGu8EJV) <<
