@@ -150,7 +150,7 @@ Here the params:
     amount: 100
     maximum: 100
     hume_shield: 0
-    hume_shield_regeneration_amout: 2
+    hume_shield_regeneration_amount: 2
     hume_shield_regeneration_delay: 7.5
 ```
 > [!CAUTION]
