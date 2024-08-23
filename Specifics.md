@@ -208,7 +208,7 @@ Here the params:
         {
             RoomType.LczClassDSpawn
         };
-        public string? SpawnPoint { get; set; } = null
+        public List<string>? SpawnPoint { get; set; } = null
         public string? RequiredPermission { get; set; } = string.Empty;
 ```
 ### YAML
@@ -241,7 +241,7 @@ Define the spawn location type, read more [here](https://github.com/FoxWorn3365/
 Define a list of zones that will be the spawnpoint for the role if spawn is ZoneSpawn. The choice is randomic.
 ### `List<[enum]RoomTypeId> spawn_rooms`
 Define a list of rooms that will be the spawnpoint for the role if spawn is RoomsSpawn. The choice is randomic.
-### `string? spawn_point`
-The name of the targeted SpawnPoint.
+### `List<string>? spawn_point`
+The name of the targeted SpawnPoint(s).
 ### `string required_permission`
 If not null or empty impose that only players with that permission can spawn as this role.
