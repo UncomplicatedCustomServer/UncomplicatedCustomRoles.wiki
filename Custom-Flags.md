@@ -1,4 +1,8 @@
-Custom Flags offer you a quick and easy way to add simple “abilities” or otherwise additional configurations to your custom roles.
+Custom Flags are an easy, fast and reliable way to personalize even more your custom roles by adding custom behaviours.\
+
+## Types of Custom Flags
+There are actually **two types** of Custom Flag:
+### C
 
 ## Available Flags
 ### `DoNotTriggerTeslaGates`
