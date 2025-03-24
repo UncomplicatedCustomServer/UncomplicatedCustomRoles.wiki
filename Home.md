@@ -35,7 +35,9 @@ We put the `YAML` one underneath :D
         public abstract AhpBehaviour Ahp { get; set; }
         public abstract List<Effect>? Effects { get; set; }
         public abstract StaminaBehaviour Stamina { get; set; }
+
         public abstract int MaxScp330Candies { get; set; }
+
         public abstract bool CanEscape { get; set; }
         public abstract Dictionary<string, string> RoleAfterEscape { get; set; }
         public abstract Vector3 Scale { get; set; }
@@ -49,7 +51,7 @@ We put the `YAML` one underneath :D
         public abstract Dictionary<AmmoType, ushort> Ammo { get; set; }
         public abstract float DamageMultiplier { get; set; }
         public abstract SpawnBehaviour? SpawnSettings { get; set; }
-        public abstract CustomFlags? CustomFlags { get; set; }
+        public abstract List<object>? CustomFlags { get; set; }
         public abstract bool IgnoreSpawnSystem { get; set; }
 ```
 ### YAML
@@ -205,7 +207,7 @@ If for example the `damage_miltiplier` is `2` and the damage is `20` the real da
 ### `SpawnBehaviour spawn_settings`
 The spawn options contained in a specific class.\
 Read more in the specifics at [this link](https://github.com/UncomplicatedCustomServer/UncomplicatedCustomRoles/wiki/Specifics#spawn-behaviour)
-### `CustomFlag custom_flags`
+### `List<object>? custom_flags`
 You can add custom behaviour of your Custom Role by adding one or more [`CustomFlag`](#placeholder).
 ### `bool ignore_spawn_system`
 If `true` the internal spawn system of UCR won't consider this Custom Role.
