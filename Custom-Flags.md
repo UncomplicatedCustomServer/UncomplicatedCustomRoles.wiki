@@ -1,8 +1,15 @@
-Custom Flags are an easy, fast and reliable way to personalize even more your custom roles by adding custom behaviours.\
+Custom Flags are an easy, fast and reliable way to personalize even more your custom roles by adding custom behaviors.
 
 ## Types of Custom Flags
-There are actually **two types** of Custom Flag:
-### C
+Custom Flags can be divided in two types: some of them **can accept arguments** to personalize even more the custom behavior, others don't accept them.\
+Arguments are in `key: value` and are variable between Custom Flags.\
+Here's an example of two custom flags, one with args and the other without them:
+```yaml
+custom_flags: 
+- DoNotTriggetTeslaGates
+- CustomScpAnnouncer:
+    name: 'SCP-250'
+```
 
 ## Available Flags
 ### `DoNotTriggerTeslaGates`
