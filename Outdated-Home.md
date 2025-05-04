@@ -2,7 +2,7 @@ Welcome to the **UncomplicatedCustomRoles** or **UCR** official wiki!<br>
 Here you'll find tutorials to configure our plugin for a perfect experience!
 
 > [!NOTE]
-> This documentation is for the `v4.0.0` of UncomplicatedCustomRoles
+> This documentation is for the `v6.0.0` of UncomplicatedCustomRoles
 
 # How to install UCR
 UncomplicatedCustomRole is really easy to install: download the `.dll` file from the [latest release](https://github.com/FoxWorn3365/UncomplicatedCustomRoles/releases/latest) and put it inside the **`EXILED/Plugins`** folder.\
